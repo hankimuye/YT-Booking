@@ -1,6 +1,6 @@
 # HLD-01 — High-level design
 
-Version: 0.1 | Date: 2026-12-27 | Status: proposed for approval
+Version: 1.0 | Date: 2026-12-27 | Status: approved to progress to detailed design
 Project: YT Booking | Baselines: REQ-01 v0.2, AR-01 v1.0
 Scope: logical components, ownership, top-level contracts, workflows and verification strategy. Detailed schema, exact PHP classes/API paths, migrations, UI specifications and code are deliberately deferred.
 
@@ -175,4 +175,4 @@ Recommended detailed-design split (individually reviewable):
 - DD-09 Communication, jobs, iCal and diagnostics.
 - DD-10 Integrated review, platform qualification requirements, interface/traceability checks.
 
-HLD-01 approval is needed before DD-01. Exact design of REST endpoints, names, table schemas, lock granularity, month proration, default/cancellation policies, provider configuration, supported matrix and design decisions above remain open until their specific DD approval. No code has been written or compatibility/scale tests performed.
+The user's instruction to continue following the HLD-01 approval request is recorded as approval to progress to DD-01. H01–H12 and the DD-01..10 package split are accepted as design direction; specific details remain subject to the corresponding detailed-design review. Exact design of REST endpoints, names, table schemas, lock granularity, month proration, default/cancellation policies, provider configuration, supported matrix and design decisions above remain open until their specific DD approval. At this approval gate, no code has been written or compatibility/scale tests performed.
