@@ -1,12 +1,12 @@
 # HLD-01 — High-level design
 
-Version: 1.0 | Date: 2026-12-27 | Status: approved to progress to detailed design
-Project: YT Booking | Baselines: REQ-01 v0.2, AR-01 v1.0
+Version: 1.1 | Date: 2026-12-27 | Status: approved high-level direction; standalone/preset/version clarification
+Project: YT Booking | Baselines: REQ-01 v0.3, AR-01 v1.1
 Scope: logical components, ownership, top-level contracts, workflows and verification strategy. Detailed schema, exact PHP classes/API paths, migrations, UI specifications and code are deliberately deferred.
 
 ## H01 — Product boundary and deployment
 
-One independently installable GPLv3 WordPress plugin, one WordPress site as business/installation boundary; supports one owner with one property or many worldwide locations. WordPress supplies authentication, content/media, mail and extension hosting; YT Booking supplies transactional inventory, rental and payment logic. No WooCommerce or other YT plugin dependency; YOOtheme supplies optional native visual integration with a minimal WordPress fallback. Native YOOtheme components never replace the theme's existing elements.
+One independently installable GPLv3 WordPress plugin, one WordPress site as business/installation boundary; supports one owner with one property or many worldwide locations. WordPress supplies authentication, content/media, mail and extension hosting; YT Booking supplies transactional inventory, rental and payment logic. No WooCommerce or other YT plugin dependency; YOOtheme supplies optional native visual integration (elements, dynamic sources and original editable presets) with a full functional WordPress fallback. Native YOOtheme components never replace the theme's existing elements. WordPress 7.2 is the minimum target; PHP 8.3 is the proposed minimum runtime. The optional adapter requires YOOtheme Pro 5.0.60 or later, subject to tested compatibility.
 
 Use a modular PHP monolith with transaction-capable database persistence and background jobs triggered by WordPress scheduling or opportunistically; optional real host cron improves timing but is not required for inventory correctness. Do not require distributed services, separately hosted workers, a CLI, or paid infrastructure. Exact supported release matrix and representative capacity targets remain D04 qualification work. No artificial capacity/license limits.
 
@@ -126,7 +126,9 @@ Catalog publication/location and offering content use WP records and media with 
 | Booking Filters | Refine shared search context; compare prices only when currency comparable |
 | Booking Confirmation | Scoped verified confirmation/ref; not a public repository of bookings |
 
-Dynamic sources: safe translated location/offering fields, images/amenities, capacity, appropriate rate display and page links; exclude raw unit lock/guest records. Separate public query and command endpoints; CSRF/session or nonce where applicable, signed/expiring guest grants, versioned parameter and error contracts, accessibility. Implement minimal WP fallback search/results/details, booking/inquiry and confirmation without requiring builder. Inherit current theme colors, typography, buttons, inputs; explicit design overrides within builder. No YOOtheme core patches. Determine concrete documented supported APIs, routes, rendering and builder lifecycle in DD/platform qualification. YT Forms optional additional field schema/consented data mapping; final YT Booking validation authoritative. YT News optional separate positive subscription consent; no booking-dependent newsletter signup. Both integrations fail safely when absent.
+Dynamic sources: safe translated location/offering fields, images/amenities, capacity, appropriate rate display and page links; exclude raw unit lock/guest records. Separate public query and command endpoints; CSRF/session or nonce where applicable, signed/expiring guest grants, versioned parameter and error contracts, accessibility. Implement a complete core WordPress fallback: search/results/details, availability, booking/inquiry/application, eligible payment, confirmation and secure reservation management; administration is independent of the builder. Do not require YOOtheme or an alternative form builder for core functionality. Inherit current theme colors, typography, buttons, inputs; explicit design overrides within builder. No YOOtheme core patches. Determine concrete documented supported APIs, routes, rendering and builder lifecycle in DD/platform qualification. YT Forms optional additional field schema/consented data mapping; final YT Booking validation authoritative. YT News optional separate positive subscription consent; no booking-dependent newsletter signup. Both integrations fail safely when absent.
+
+Native YOOtheme preset collection (original editable starting layouts, not copies of other extensions), detailed in DD-08: search/landing section; accommodation and location listing grids; accommodation detail template with images, amenities, capacity, price and calendar; booking panel or full booking/rental application flow; and confirmation layout. Where supported by qualified YOOtheme extension points, include element configurations and page/layout presets with dynamic bindings. Admin chooses/imports presets intentionally and edits them in the normal visual builder; theme styling inherited, no hardcoded colors or forced layouts, no overwriting existing content. Presets must use the same authoritative booking commands and read sources as manually composed elements. Verify behavior at 5.0.60 and selected newer versions, including absence/older version. No current claim that a specific preset registration API is supported until checked in DD-08.
 
 ## H10 — Administration, reporting, localization and communication
 
@@ -142,7 +144,7 @@ Localization: WP locale/gettext for UI (EN/NL/DE/FR/ES/PT initial); site and gue
 - Minimize guest/application data, configure retention with export and erasure (respect documented preservation requirements); design PII redaction and backup/erasure tradeoffs in DD. Application fields explicit and optional when not needed; logs avoid email/payment secrets.
 - Protect transactions with required storage capabilities, schema preflight, versioned migrations, rollback/forward recovery notes, deactivation retains data, uninstall removal explicit. WordPress content and transactional store backup together; recovery verification and restore diagnostic. Detect optional integration compatibility without breaking core. Bounded background jobs, lease/claim/dedupe, retry strategy and visible failures; expiry correctness computed from timestamps, not reliant on jobs.
 - D03 iCalendar: unit-scoped configurable inbound/outbound mapping, minimal busy date intervals, private revocable export URL, stable UIDs, safe bounded fetch/parse with SSRF protections and recurrence policy; import updates/event removals atomically revalidate; overlapping confirmed local allocation retained and conflict surfaced. Export intended confirmed occupancy/explicit blocks (not guest identity); precise export coverage, closure and hold semantics DD. Failed/stale feed visible; external eventual consistency and no instantaneous oversell guarantee across providers. No direct OTA APIs.
-- D04 platform qualification: verify supported WP/PHP/database/YOOtheme APIs and environment capability; target regular shared host. Scale by indexed intervals, actual unit rows, bounded/paged queries, short transactions, diagnostic duration/error measures, not fixed artificial inventory cap. Benchmark one-home, grouped campsite, and global property portfolio including multi-year/open-ended rentals. Measure query latency, lock contention, memory, data growth and job throughput; set acceptance targets on reference environment before implementation/qualification plan. No benchmarks or compatibility evidence yet.
+- D04 platform qualification: WordPress 7.2 minimum and proposed PHP 8.3 minimum; native YOOtheme adapter requires Pro 5.0.60 or later. Verify supported combinations, documented APIs and environment capability; target regular shared host. Scale by indexed intervals, actual unit rows, bounded/paged queries, short transactions, diagnostic duration/error measures, not fixed artificial inventory cap. Benchmark one-home, grouped campsite, and global property portfolio including multi-year/open-ended rentals. Measure query latency, lock contention, memory, data growth and job throughput; set acceptance targets on reference environment before implementation/qualification plan. No benchmarks or compatibility evidence yet.
 
 ## H12 — Verification, traceability and next gates
 
@@ -157,9 +159,9 @@ Localization: WP locale/gettext for UI (EN/NL/DE/FR/ES/PT initial); site and gue
 | PAY-01..09 | H07–H08, H11 | offline flow, installments, duplicate/late callback, refund, no card storage |
 | ADM-01..12 | H04, H06, H09–H11 | calendar, filtered role access, CSV, reports, change audit, one-home setup |
 | COM-01..09 | H06, H08–H11 | template locale, outbox retries, reminders, optional consent, no duplicate notices |
-| YOO-01..10 | H01, H02, H09–H10 | native elements/sources, theme defaults, no core modification, fallback |
+| YOO-01..13 | H01, H02, H09–H10 | native elements/sources/presets, theme defaults, no core modification, full fallback, adapter version gate |
 | INT-01..07 | H03–H04, H05, H07, H10–H11 | multiple currencies, timezone/DST, locales, translations, addresses |
-| TEC-01..12 | H01–H03, H05–H12 | authorization, retry, migration/backup, jobs, privacy, transaction storage, scale |
+| TEC-01..14 | H01–H03, H05–H12 | authorization, retry, migration/backup, jobs, privacy, transaction storage, scale, version target/qualification |
 
 Test stages: design reviews and contract tests; small POC to prove install/schema, atomic booking and financial lifecycle; automated domain/integration/concurrency and targeted regression tests; YOOtheme/WordPress staging manual verification; qualified optional provider/iCal tests; release candidate acceptance and measured scale profile. Exact tests, thresholds, supported versions, fixtures and implementation schedule belong in IP/DD, not yet claimed complete.
 
@@ -171,7 +173,7 @@ Recommended detailed-design split (individually reviewable):
 - DD-05 Pricing rules, period calculations, quote and currency.
 - DD-06 Payment records/schedules, offline methods and provider contract.
 - DD-07 WP administration, reporting, roles, privacy and audit.
-- DD-08 Public UI, native YOOtheme elements, fallback and optional YT Forms/News.
+- DD-08 Public UI, native YOOtheme elements/dynamic sources/layout and element presets, full WordPress fallback and optional YT Forms/News.
 - DD-09 Communication, jobs, iCal and diagnostics.
 - DD-10 Integrated review, platform qualification requirements, interface/traceability checks.
 

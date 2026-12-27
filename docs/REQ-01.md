@@ -1,6 +1,6 @@
 # REQ-01 — Product requirements
 
-Version: 0.2 | Date: 2026-12-27 | Status: approved product direction; architecture disposition recorded in AR-01 v1.0.
+Version: 0.3 | Date: 2026-12-27 | Status: approved product direction plus user-specified standalone/YOOtheme integration and compatibility clarification; PHP minimum proposed at 8.3 pending qualification; architecture disposition recorded in AR-01 v1.1.
 Project: YT Booking | Target: version 1.0
 
 ## Purpose and scope
@@ -138,7 +138,10 @@ Normative requirements use stable IDs. All previous draft IDs and the agreed ren
 - YOO-07: Optional YT Forms integration for additional guest/application data; booking validation remains authoritative in YT Booking.
 - YOO-08: No modifications to YOOtheme core files.
 - YOO-09: Intended elements include search, result/accommodation grid, availability calendar, booking form, price, location grid, filters and confirmation; detailed contracts to be designed.
-- YOO-10: Core booking workflow remains usable when optional integrations, including YOOtheme, are absent; provide a minimal WordPress fallback.
+- YOO-10: The full core booking and rental workflow (public search/results/details, availability, booking/inquiry/application, supported payment, confirmation and secure reservation management, plus administration) must work without YOOtheme or other optional plugins through native WordPress rendering. Visual-builder-specific conveniences are not required in fallback mode.
+- YOO-11: Provide a dedicated native YOOtheme extension collection including original editable layout and element presets for common booking-site workflows (search, location/accommodation listing and detail, availability, booking/inquiry/application and confirmation).
+- YOO-12: Provide presets as optional, theme-inheriting starting points that administrators may edit with normal builder controls; support custom layouts and native dynamic sources without changing booking rules. Do not copy another extension's artwork/layouts or overwrite existing pages.
+- YOO-13: Minimum supported YOOtheme Pro version for native integration is 5.0.60; absence or an older/incompatible version disables only the YOOtheme adapter, exposes a useful diagnostic and leaves core and WordPress fallback operational.
 
 ## 11. Internationalization
 - INT-01: Global defaults with location/accounting-appropriate currencies, time zones and optional per-location payment methods/instructions.
@@ -162,6 +165,8 @@ Normative requirements use stable IDs. All previous draft IDs and the agreed ren
 - TEC-10: Initial translation coverage as INT-07.
 - TEC-11: Test concurrency, calendar boundaries, lifecycle/availability, payment idempotency, privacy, authorization and integration compatibility.
 - TEC-12: Support backup/restore and migration of all plugin data and associated WordPress content.
+- TEC-13: Minimum target WordPress version is 7.2; unsupported earlier versions must fail safely without disrupting WordPress. Support newer versions only as qualified.
+- TEC-14: Proposed minimum PHP version is 8.3 (user's preferred floor); validate before release. No claim of compatibility until actual WordPress/PHP/database/YOOtheme combinations have passed qualification.
 
 ## 13. Release scope and architecture decisions
 
@@ -171,7 +176,7 @@ The agreed direction includes all four booking modes and both short- and long-te
 - D01: Support multi-unit reservations at one location in one currency; searches may span locations. Cross-location/mixed-currency checkout deferred.
 - D02: Provider-neutral payment system, offline methods first, Stripe and Mollie as proposed optional v1 adapters subject to integration qualification and final provider approval. Recurring schedules required; automated recurring collection not required without a separate approved scope.
 - D03: iCalendar unit-based import/export proposed for v1 if approved; eventual consistency only, not a guarantee against external platform conflicts. Direct channel APIs deferred.
-- D04: Version/runtime support matrix and measured scale targets to be set in platform qualification/implementation plan; no unbounded performance promise.
+- D04: Minimum targets are WordPress 7.2 and PHP 8.3 (proposed), with YOOtheme Pro 5.0.60 minimum for the optional adapter. Exact qualified combinations, upper test versions, database matrix and measured scale targets remain qualification outputs; no unbounded performance promise.
 
 ## 14. Reference acceptance scenarios
 
