@@ -2,13 +2,13 @@
 
 Date: 2026-12-27
 
-YT Booking is a GPLv3 WordPress accommodation booking and rental plugin with optional native YOOtheme Pro integration. It is designed for both single-property owners and international multi-location businesses.
+YT Booking is a GPLv3 WordPress accommodation booking and rental plugin with optional native YOOtheme Pro integration. It supports single-property owners through international multi-location businesses.
 
 ## Baselines
-- [REQ-01 v0.2](docs/REQ-01.md): product direction agreed; incorporates short-, medium- and long-term rentals, international properties and simple onboarding.
-- [AR-01 v0.1](docs/AR-01.md): architecture review proposed; awaiting approval.
-- HLD-01: not started.
+- [REQ-01 v0.2](docs/REQ-01.md): agreed product direction; 128 requirements.
+- [AR-01 v1.0](docs/AR-01.md): approved to proceed by user's continuation after approval request; A01–A16 and D01–D04 recorded.
+- [HLD-01 v0.1](docs/HLD-01.md): proposed high-level design (H01–H12); awaiting approval.
 - Detailed design, implementation plan, POC and implementation: not started.
 
 ## Next gate
-Review AR-01 decisions A01–A16 and release choices D01–D04. Do not begin HLD or coding before approval. Preserve small development rounds, documented decisions and separate verification evidence.
+Review HLD-01. On approval proceed to DD-01 (platform, persistence, migrations and capabilities). Keep work in small reviewable rounds. D04 platform qualification, transaction proof, provider/calendar qualification and actual performance evidence remain outstanding. No code before design approval.

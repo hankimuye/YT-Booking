@@ -1,6 +1,6 @@
 # REQ-01 — Product requirements
 
-Version: 0.2 | Date: 2026-12-27 | Status: approved product direction; architecture decisions and release gates identified below.
+Version: 0.2 | Date: 2026-12-27 | Status: approved product direction; architecture disposition recorded in AR-01 v1.0.
 Project: YT Booking | Target: version 1.0
 
 ## Purpose and scope
@@ -163,11 +163,11 @@ Normative requirements use stable IDs. All previous draft IDs and the agreed ren
 - TEC-11: Test concurrency, calendar boundaries, lifecycle/availability, payment idempotency, privacy, authorization and integration compatibility.
 - TEC-12: Support backup/restore and migration of all plugin data and associated WordPress content.
 
-## 13. Release scope and open decisions
+## 13. Release scope and architecture decisions
 
 The product is not a marketplace, channel manager, full property management or accounting system. Exclude customer accounts, reviews, loyalty, housekeeping, dynamic demand pricing, commissions, dedicated mobile apps and direct booking-platform APIs from v1 unless separately approved. Extensibility does not mean building these now.
 
-The agreed direction includes all four booking modes and both short- and long-term rental models. The following architecture/release choices are explicitly proposed for review:
+The agreed direction includes all four booking modes and both short- and long-term rental models. The following architecture/release choices were taken forward at the AR-01 approval gate. Provider/calendar implementation remains subject to qualification; scope changes require a recorded decision:
 - D01: Support multi-unit reservations at one location in one currency; searches may span locations. Cross-location/mixed-currency checkout deferred.
 - D02: Provider-neutral payment system, offline methods first, Stripe and Mollie as proposed optional v1 adapters subject to integration qualification and final provider approval. Recurring schedules required; automated recurring collection not required without a separate approved scope.
 - D03: iCalendar unit-based import/export proposed for v1 if approved; eventual consistency only, not a guarantee against external platform conflicts. Direct channel APIs deferred.
