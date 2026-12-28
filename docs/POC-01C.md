@@ -1,6 +1,6 @@
 # POC-01C — Core technical primitives
 
-Date: 2026-12-28. Candidate build 0.0.5. POC-01B accepted and POC-01C authorized by the user. Status: implementation complete for this proof slice; actual PHP/WordPress runtime evidence and user acceptance pending. No POC-02 implementation.
+Date: 2026-12-28. Candidate build 0.0.5. POC-01B accepted and POC-01C authorized by the user. Status: implementation complete for this proof slice; actual PHP/WordPress runtime evidence received and passed; user acceptance pending. No POC-02 implementation.
 
 ## Scope and design
 
@@ -16,7 +16,7 @@ Admin-only endpoint registered only after supported bootstrap; explicit POST, ca
 
 - 14 static/package tests: passed (`python3 tests/poc01c/test_package.py /mnt/data/YT_Booking_POC_01C_0.0.5.zip`).
 - 11 independent reference tests: passed (`python3 tests/poc01c/test_oracle.py`); Python exact fractions, date/zoneinfo and canonical/HKDF reference vectors plus actual native libsodium known vector via ctypes. These are independent expectations, not execution of the PHP implementation.
-- PHP not installed locally: PHP compilation/lint and runtime, including four negative request guard cases and 37 core groups in `php tests/poc01c/core-test.php`, are not checked locally. Actual WordPress runtime is pending.
+- PHP not installed locally: PHP compilation/lint and runtime, including four negative request guard cases and 37 core groups in `php tests/poc01c/core-test.php`, are not checked locally. Actual WordPress user-supplied runtime evidence received (37/37 check groups; see below); standalone four negative request guard cases remain unexecuted.
 - Existing DatabaseProbe.php and TransportDiagnostics.php source hashes match previous accepted branch; no DB probe rerun required. ZIP CRC and curated source byte checks passed.
 - Installable ZIP: YT_Booking_POC_01C_0.0.5.zip; 46,921 bytes, 11 entries; SHA-256 `3127199521afa08088482e14d4a3b5aa52b04190bbcdba37ddf641f5f42a112a`.
 
@@ -35,3 +35,18 @@ Full PRI/COM/PLAT requirement case register remains subject to subsequent staged
 - PHP Sodium AEAD: https://www.php.net/manual/en/function.sodium-crypto-aead-xchacha20poly1305-ietf-encrypt.php and https://www.php.net/manual/en/function.sodium-crypto-aead-xchacha20poly1305-ietf-decrypt.php
 - PHP timezone transitions: https://www.php.net/manual/en/datetimezone.gettransitions.php
 - ISO currency maintenance context: https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html (no full data registry redistributed).
+
+## Actual user runtime result — 2026-12-28
+
+Build 0.0.5, source commit f7ba3ee3bfc07e2252094e0208737eb94881ccfe; user-provided YT_Booking_POC_01C_core.json generated 2026-12-28T02:25:31Z on the designated site. Report format yt-booking-poc01c-core-v1. All 37 expected check IDs match candidate source; every status ready; sum of group assertions equals 202. Outcome probe_passed.
+
+| Area | Ready groups | Passed assertions |
+|---|---:|---:|
+| Runtime, entropy, canonical digest and crypto | 12/12 | 76 |
+| Calendar and timezone | 11/11 | 47 |
+| Exact money | 14/14 | 79 |
+| Total | 37/37 | 202 |
+
+Observed WordPress 7.2, PHP 8.5.14 (64-bit), timezone data 2026.6, Sodium available. WP key constants defined (presence only). Report flags booking_enabled, database_probe_run, real_data_used and actual_site_keys_used all false; qualification and live_key_qualification not_checked. No actual key lifecycle or production readiness established. This is a report supplied by the user, not an agent-run server test. Raw report not committed. No DB rerun required.
+
+Recommend scoped POC-01C acceptance, pending explicit user approval. Remaining evidence includes four standalone negative access guards, version/engine matrix, production secret handling/rotation/restore, full currency dataset and all later integration/security and business tests. Next authorized round after acceptance: POC-02A, early native YOOtheme adapter with synthetic read-only element and standalone fallback on the exact supported theme version. No POC-02 implementation yet.
