@@ -1,6 +1,6 @@
 # CONTRACT-01 — Application/adapter, validation and command-lock implementation register
 
-Version: 0.1 | Date: 2026-12-28 | Status: proposed with IP-01
+Version: 1.0 | Date: 2026-12-28 | Status: approved with IP-01; planned, unexecuted
 DD-01..10 binding. This is the versioned implementation contract inventory, not published endpoint implementation or API compatibility claim. IP coding rounds create exact request/response/setting schema fixtures and executable validators before enabling each handler; no alternate controller domain commands. If physical signature changes during coding, review and update before release, no silent changed behavior. Module adapters use typed DTOs; not a generic arbitrary command dispatch exposed to public. 
 
 ## 1. Types, common input/output and authority

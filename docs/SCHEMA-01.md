@@ -1,6 +1,6 @@
 # SCHEMA-01 — Unified physical schema planning manifest
 
-Version: 0.1 | Status: proposed with IP-01 | Date: 2026-12-28
+Version: 1.0 | Status: approved with IP-01; planned, unexecuted | Date: 2026-12-28
 Based on approved DD-01..10. Physical column/key candidates below consolidate prior detailed-design shorthands and DD-10 refinements, not executable DDL or installed schema. No production SQL migrations/checksums exist yet. On each authorized round generate immutable reviewed DDL with exact SQL/constraint names/identifier quoting, checksum over canonical migration file bytes, verify actual engines/SQL/index plans and update this register as implemented. No inventing applied checksum. If qualification needs changes, record before implementing affected migration; do not edit once released. Relationships/policies inherited from owning DD. This compact manifest is one source for field inventory and dependencies; keep exact state/money/lock semantics in DD-10/CONTRACT-01.
 
 ## 1. Physical types, notation and policies

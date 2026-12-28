@@ -19,13 +19,13 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [DD-09 v1.0](docs/DD-09.md): approved durable outbox/jobs, multilingual transactional mail, reminders, secure delivery, optional YT News consent bridge and unit-scoped iCalendar synchronization/diagnostics by user continuation.
 - [DD-10 v1.0](docs/DD-10.md): explicitly approved by user; integrated review, 20 reconciliations and qualification gates; design baseline frozen.
 - [TRACE-01 v1.0](docs/TRACE-01.md): approved with DD-10, 133/133 requirement IDs mapped, none executed.
-- [IP-01 v0.1](docs/IP-01.md): proposed implementation/qualification plan, 43 small rounds; awaiting approval.
-- [SCHEMA-01](docs/SCHEMA-01.md), [CONTRACT-01](docs/CONTRACT-01.md), [TEST-01](docs/TEST-01.md): proposed implementation registers, 73 logical table field candidates/10 migration groups and 186 planned proof cases; no SQL or tests executed.
-- POC and implementation: not started. Next round after IP-01 approval: POC-01A nonproduction platform diagnostic ZIP.
+- [IP-01 v1.0](docs/IP-01.md): explicitly approved implementation/qualification plan, 43 small rounds.
+- [SCHEMA-01](docs/SCHEMA-01.md), [CONTRACT-01](docs/CONTRACT-01.md), [TEST-01](docs/TEST-01.md): approved planning registers, 73 logical table field candidates/10 migration groups and 186 planned proof cases; no SQL or tests executed.
+- POC-01A authorized; implementation tracked on development, not main.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-Review IP-01, SCHEMA-01, CONTRACT-01 and TEST-01 (small work rounds, target qualification, test/physical schema/command inventory, proposed bounds and branch workflow). DD-10/TRACE-01 approved and baseline frozen. IP-01 approval authorizes POC-01A (safe installable diagnostic ZIP) only initially. No code, branch or runtime tests yet; no compatibility claims.
+IP-01 and companion planning registers approved on 2026-12-28. POC-01A only authorized; development starts from this approval commit. Main stays the design baseline. No runtime compatibility claim.
