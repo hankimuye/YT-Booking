@@ -2,12 +2,24 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.6
+Stable tag: 0.0.7
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A standalone accommodation and rental booking plugin under development.
 Optional YOOtheme Pro 5.0.60+ integration is planned.
+
+== POC-02B ==
+Native YOOtheme Dynamic Content sources (YT Booking (Demo)) on supported
+active YOOtheme Pro: three fictional locations and four fictional offers.
+Single/list sources, optional location filter, maximum four items and nested
+offers scoped to the selected location. Map public demo fields in standard
+Builder Text, Grid, Image and Button; the bundled illustration is labelled
+demo, anchor links have no booking or generated detail page. No new storage,
+real data, GraphQL endpoint, availability or booking implementation.
+On the designated test site run the dynamic content checks and download JSON.
+Manual editor source selection, mapping, image/button preview, save/reopen
+still require qualification. Earlier accepted probes do not need repeating.
 
 == POC-02A ==
 Original read-only YT Booking Preview element for active YOOtheme Pro 5.0.60+

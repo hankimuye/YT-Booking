@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.7 — POC-02B (2026-12-28)
+
+- Native synthetic location and offer dynamic sources via the normal theme
+  source.init service; explicit public fields, bounded scoped lists, no live
+  availability or booking. Original local demo illustration.
+- Fixed GraphQL/schema/scope and ordinary Builder mapping diagnostic, visual
+  mapping and runtime still pending. POC-02A scoped native acceptance recorded.
+
 ## 0.0.6 — POC-02A (2026-12-28)
 
 - Optional native read-only YT Booking Preview element using original fixtures,

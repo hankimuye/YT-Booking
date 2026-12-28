@@ -50,3 +50,7 @@ Report flags booking_enabled and real_data_used false. Qualification, manual_edi
 ## Manual editor confirmation — 2026-12-28
 
 Asked whether the inserted element worked when edited and saved in YOOtheme Builder, user replied: “Yes. Yootheme presets worked.” Record this as user-reported success of the POC-02A native Builder test; no independent UI inspection or extra test details claimed. The JSON remains the server-side snapshot with its original manual fields not_checked. This candidate registers an original read-only element, not the native preset library feature planned for POC-02C; do not infer preset library qualification. Actual separate non-YOOtheme and older-theme runtime tests remain outstanding. Recommend scoped native POC-02A acceptance with explicit deferral or completion of standalone runtime qualification; await acceptance and authorization of POC-02B.
+
+## Acceptance — 2026-12-28
+
+Following the recommendation to accept native POC-02A and defer the true standalone test to broader WordPress qualification, user replied `Good. Continue.` Record acceptance by continuation for the 0.0.6 native proof (8/8 and user-reported Builder success); POC-02B is authorized. Evidence commits 4a8624dbf8399ce3591223fc316130b740203cc6 and c883f0cba81115b84f36cf1ec64a558df9da6c9e. No formal qualification of preset library, absent or older theme, future version matrix or production integration. No repeat of accepted probe required.
