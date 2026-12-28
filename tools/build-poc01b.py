@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("yt-booking.php", "src/Diagnostics.php", "src/DatabaseProbe.php", "readme.txt", "CHANGELOG.md", "LICENSE")
+FILES = ("yt-booking.php", "src/Diagnostics.php", "src/DatabaseProbe.php", "src/TransportDiagnostics.php", "readme.txt", "CHANGELOG.md", "LICENSE")
 output = Path(sys.argv[1]).resolve()
 output.parent.mkdir(parents=True, exist_ok=True)
 with ZipFile(output, "w") as z:

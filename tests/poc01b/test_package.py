@@ -11,7 +11,8 @@ PACKAGE = Path(sys.argv.pop(1))
 ENTRY = (ROOT / "yt-booking/yt-booking.php").read_text()
 DIAG = (ROOT / "yt-booking/src/Diagnostics.php").read_text()
 PROBE = (ROOT / "yt-booking/src/DatabaseProbe.php").read_text()
-SOURCE = ENTRY + DIAG + PROBE
+TRANSPORT = (ROOT / "yt-booking/src/TransportDiagnostics.php").read_text()
+SOURCE = ENTRY + DIAG + PROBE + TRANSPORT
 
 def section(text, first, last):
     return text.split(first, 1)[1].split(last, 1)[0]
@@ -19,7 +20,7 @@ def section(text, first, last):
 class POC01B(unittest.TestCase):
     def test_archive_exact_and_crc(self):
         expected = {"yt-booking/" + p for p in ("yt-booking.php", "src/Diagnostics.php",
-            "src/DatabaseProbe.php", "readme.txt", "CHANGELOG.md", "LICENSE")}
+            "src/DatabaseProbe.php", "src/TransportDiagnostics.php", "readme.txt", "CHANGELOG.md", "LICENSE")}
         with ZipFile(PACKAGE) as archive:
             self.assertEqual(set(archive.namelist()), expected)
             self.assertEqual(len(archive.namelist()), len(expected))
@@ -28,7 +29,7 @@ class POC01B(unittest.TestCase):
                 self.assertEqual(archive.read(p), (ROOT / p).read_bytes())
 
     def test_minimum_version_and_license(self):
-        for header in ("Version: 0.0.2", "Requires at least: 7.2", "Requires PHP: 8.3",
+        for header in ("Version: 0.0.3", "Requires at least: 7.2", "Requires PHP: 8.3",
                        "License: GPL-3.0-only", "Text Domain: yt-booking"):
             self.assertIn(header, ENTRY)
         self.assertIn("Version 3, 29 June 2007", (ROOT / "yt-booking/LICENSE").read_text())
@@ -41,13 +42,14 @@ class POC01B(unittest.TestCase):
         self.assertIn("if ($network_wide)", boot)
         self.assertNotIn("->run(", ENTRY)
         self.assertNotIn("real_connect", ENTRY)
-        for source in ENTRY, DIAG, PROBE:
+        for source in ENTRY, DIAG, PROBE, TRANSPORT:
             self.assertIn("if (!defined('ABSPATH'))", source)
 
     def test_metadata_screen_is_read_only(self):
         self.assertNotIn("->run(", DIAG)
         self.assertNotIn("DatabaseProbe::runAction", DIAG)
         self.assertIn("DatabaseProbe::controls()", DIAG)
+        self.assertIn("TransportDiagnostics::controls()", DIAG)
         self.assertIn("'qualification' => 'not_checked'", DIAG)
         self.assertIn("'booking_enabled' => false", DIAG)
 
@@ -163,6 +165,54 @@ class POC01B(unittest.TestCase):
         self.assertIn("'booking_enabled' => false", report)
         self.assertIn("'cleanup_required'", report)
         self.assertIn("count(self::IDS)", PROBE)
+
+
+    def test_discovery_is_explicit_and_protected(self):
+        action = section(TRANSPORT, "public static function download", "public static function hostKind")
+        for a,b in (("current_user_can('manage_options')", "REQUEST_METHOD"),
+                    ("REQUEST_METHOD", "check_admin_referer"),
+                    ("check_admin_referer", "!is_ssl()"),
+                    ("!is_ssl()", "self::report()")):
+            self.assertLess(action.index(a), action.index(b))
+        self.assertIn("wp_nonce_field(self::ACTION)", TRANSPORT)
+        self.assertIn("admin_post_' . self::ACTION", TRANSPORT)
+
+    def test_discovery_reads_existing_handle_only(self):
+        self.assertIn("$wpdb->dbh", TRANSPORT)
+        self.assertIn("$standard && !$dropin", TRANSPORT)
+        self.assertIn("ProbeSession::rows($db, $sql)", TRANSPORT)
+        for forbidden in ("real_connect", "mysqli_init", "->write(", "->prepared(", "->connect(",
+                          "->run(", "CREATE TABLE", "ALTER TABLE", "DROP TABLE",
+                          "gethostbyname(", "dns_get_record(", "DB_PASSWORD", "DB_USER"):
+            self.assertNotIn(forbidden, TRANSPORT)
+        self.assertIn("'new_connection_opened' => false", TRANSPORT)
+        self.assertIn("'probe_run' => false", TRANSPORT)
+
+    def test_discovery_has_no_raw_endpoint_or_credentials(self):
+        self.assertIn("self::hostKind($host[0])", TRANSPORT)
+        self.assertIn("self::transportKind($db->host_info)", TRANSPORT)
+        self.assertIn("$selected === DB_NAME", TRANSPORT)
+        self.assertIn("Diagnostics::databaseVersion($version)", TRANSPORT)
+        export = TRANSPORT.split("'format' => 'yt-booking-poc01b-transport-v1'", 1)[1]
+        for raw in ("$host", "$db->host_info", "$selected", "DB_NAME", "DB_HOST", "$cipher", "$protocol", "$version"):
+            self.assertNotIn(raw, export)
+        self.assertIn("'tls_peer_verification' => 'not_checked'", TRANSPORT)
+
+    def test_discovery_queries_are_read_only_and_fixed(self):
+        for query in ("SHOW SESSION STATUS LIKE 'Ssl_cipher'",
+                      "SHOW SESSION STATUS LIKE 'Ssl_version'",
+                      "SHOW VARIABLES LIKE 'require_secure_transport'",
+                      "SELECT @@read_only AS read_only_status",
+                      "SELECT DATABASE() AS selected_db", "SELECT VERSION() AS server_version"):
+            self.assertIn(query, TRANSPORT)
+        self.assertIn("$cipher === '' ? 'not_encrypted' : 'encrypted'", TRANSPORT)
+        self.assertIn("['TLSv1', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3']", TRANSPORT)
+
+    def test_discovery_does_not_relax_normal_probe_guard(self):
+        self.assertIn("in_array($host[0], ['localhost', '127.0.0.1', '::1'], true)", PROBE)
+        self.assertIn("'remote_or_custom_transport_unsupported'", PROBE)
+        self.assertIn("!$this->owns($s)", PROBE)
+        self.assertNotIn("TransportDiagnostics::report()", PROBE)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

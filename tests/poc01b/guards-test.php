@@ -11,6 +11,8 @@ function check_admin_referer($action) {
 }
 function is_ssl() { return $GLOBALS['ssl']; }
 require __DIR__ . '/../../yt-booking/src/DatabaseProbe.php';
+require __DIR__ . '/../../yt-booking/src/TransportDiagnostics.php';
+use YTBooking\POC01B\TransportDiagnostics as T;
 use YTBooking\POC01B\DatabaseProbe as P;
 use YTBooking\POC01B\ProbeFailure;
 $count = 0;
@@ -46,4 +48,23 @@ foreach ([[P::class,'runAction'],[P::class,'cleanupAction']] as $callback) {
     $_POST['ytb_confirm']='yes'; $ssl=false;
     deny($callback,400,'HTTPS required');
 }
+verify(T::hostKind('localhost') === 'localhost', 'localhost classification');
+verify(T::hostKind('127.0.0.1') === 'canonical_loopback', 'loopback classification');
+verify(T::hostKind('::1') === 'canonical_loopback', 'IPv6 loopback classification');
+verify(T::hostKind('192.0.2.1') === 'other_ipv4_literal', 'IPv4 literal classification');
+verify(T::hostKind('2001:db8::1') === 'other_ipv6_literal', 'IPv6 literal classification');
+verify(T::hostKind('db.example.invalid') === 'hostname', 'hostname classification');
+verify(T::hostKind(null) === 'unknown', 'unknown host classification');
+verify(T::transportKind('private-host via TCP/IP') === 'tcp_ip', 'TCP classification');
+verify(T::transportKind('private-host via UNIX socket') === 'unix_socket', 'socket classification');
+verify(T::transportKind('private-host via Named Pipe') === 'named_pipe', 'pipe classification');
+verify(T::transportKind('private-host') === 'other', 'unknown transport classification');
+$admin = false; $nonce = false; $ssl = true;
+deny([T::class,'download'],403,'transport nonadmin');
+$admin = true; $_SERVER['REQUEST_METHOD']='GET';
+deny([T::class,'download'],405,'transport GET');
+$_SERVER['REQUEST_METHOD']='POST';
+deny([T::class,'download'],403,'transport nonce');
+$nonce=true; $ssl=false;
+deny([T::class,'download'],400,'transport HTTPS required');
 echo "$count synthetic assertions passed\n";

@@ -2,7 +2,7 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.2
+Stable tag: 0.0.3
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,9 +13,13 @@ Optional YOOtheme Pro 5.0.60+ integration is planned.
 For an isolated, authorized test WordPress installation only. No booking
 functionality or permanent business tables, no scheduled jobs or provider calls.
 Network and multisite database probes are unsupported.
-Upgrade from 0.0.1 through Plugins > Add New > Upload Plugin, replace current,
+Upgrade from 0.0.1 or 0.0.2 through Plugins > Add New > Upload Plugin, replace current,
 then open YT Booking in admin. Metadata diagnostics remain available.
-Tick the test confirmation and click Run database probe and download JSON.
+If the existing writer configuration was blocked, first click Download database
+transport JSON (read-only). This inspects only the current WordPress connection
+and never opens a new connection or creates tables.
+For a supported configuration, tick the test confirmation and click Run database
+probe and download JSON.
 The probe uses two dedicated nonpersistent sessions, three reserved synthetic
 InnoDB tables, bounded transactions and locking, a reversible migration proof,
 and automatic cleanup. Requires standard WordPress wpdb with local socket or
@@ -28,6 +32,9 @@ No raw database identity, names, prefix, credentials or errors in reports.
 Passed checks are scoped probe results, not complete platform qualification.
 
 == Changelog ==
+= 0.0.3 =
+* Read-only transport discovery after a conservative pre-DDL adapter refusal.
+* No changes to database writer permission, transport security or probe logic.
 = 0.0.2 =
 * Explicit protected database probe and recovery, with isolated synthetic data.
 * Dedicated session identity and transactional, lock, migration and cleanup checks.

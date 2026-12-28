@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.3 — POC-01B transport discovery (2026-12-28)
+
+- Administrator-only, POST/nonce/HTTPS-protected transport metadata download.
+- Inspect existing standard WordPress connection and report redacted transport, TLS
+  indicators, selected-database match and server read-only setting.
+- No new database connections, SQL mutation or relaxed probe guard.
+
 ## 0.0.2 — POC-01B (2026-12-28)
 
 - Retains read-only platform diagnostic; adds explicit administrator-only database proof.

@@ -677,7 +677,7 @@ final class DatabaseProbe
             ? ($this->checks['cleanup']['status'] === 'ready' && !in_array('blocked', $statuses, true) ? 'recovery_completed' : 'blocked')
             : (count(array_filter($statuses, static fn($s) => $s === 'ready')) === count(self::IDS) ? 'probe_passed' : 'blocked');
         return [
-            'format' => 'yt-booking-poc01b-database-v1', 'build' => '0.0.2', 'round' => 'POC-01B',
+            'format' => 'yt-booking-poc01b-database-v1', 'build' => \YTBooking\POC01A\Diagnostics::VERSION, 'round' => 'POC-01B',
             'mode' => $this->recovery ? 'recovery' : 'probe', 'generated_utc' => gmdate('Y-m-d\TH:i:s\Z'),
             'platform' => $this->platform,
             'outcome' => $outcome, 'qualification' => 'not_checked', 'booking_enabled' => false,

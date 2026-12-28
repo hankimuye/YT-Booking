@@ -1,6 +1,6 @@
 # POC-01B — Isolated database qualification
 
-Date: 2026-12-28 | Build: 0.0.2 | Status: implemented / runtime manual pending
+Date: 2026-12-28 | Build: 0.0.2 | Status: runtime blocked before DDL; transport discovery follow-up pending
 Branch: development | POC-01A explicitly accepted, test installation confirmed, POC-01B explicitly authorized
 ZIP: `YT_Booking_POC_01B_0.0.2.zip`
 SHA-256: `3a25e67dc64f362402b03109ceec5dca9f26352357db387a3ee3b344bb9a9f88`
@@ -153,3 +153,9 @@ acceptance/authorization before POC-01C. No production release.
 - MySQL named locks and InnoDB lock wait behavior:
   https://dev.mysql.com/doc/refman/8.0/en/locking-functions.html
   https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html
+
+## User-supplied result and transport follow-up (2026-12-28)
+
+Build 0.0.2 source 81072de42e76e99f666a57e306fe19ac7aeb618d. The user supplied its actual database report. Outcome blocked; writer_configuration blocked with reason remote_or_custom_transport_unsupported; all other 18 checks not_checked, cleanup_required false, booking_enabled false. WP/PHP floors and mysqlnd were observed. No DDL, new dedicated connection, transaction, or cleanup occurred according to the guard ordering and result. It is a successful protective refusal, not a failed InnoDB transaction or evidence that the DB itself is incapable. The original raw report is not committed.
+
+The existing WP configured host did not match the initial local adapter whitelist (or was not parseable). It does not establish physical remote location, network privacy or encryption. Do not infer that the host is insecure, use another host, downgrade TLS, request credentials, or loosen the guard solely due to this result. Build 0.0.3 [read-only transport discovery](POC-01B-transport.md) adds fixed-category metadata on the existing standard WP connection. The main probe remains blocked on the same configuration until transport can be qualified. Await transport report before choosing adapter; POC-01B not accepted and POC-01C not started.

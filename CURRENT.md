@@ -22,11 +22,12 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [IP-01 v1.0](docs/IP-01.md): explicitly approved implementation/qualification plan, 43 small rounds.
 - [SCHEMA-01](docs/SCHEMA-01.md), [CONTRACT-01](docs/CONTRACT-01.md), [TEST-01](docs/TEST-01.md): approved planning registers, 73 logical table field candidates/10 migration groups and 186 planned proof cases; no SQL or tests executed.
 - POC-01A (0.0.1): explicitly accepted by user on 2026-12-28; 10 static checks passed, user actual WordPress report 15 metadata ready, 11 not_checked. Read-only scope accepted; remaining negative/standalone/cleanup evidence tracked in [POC-01A](docs/POC-01A.md).
-- POC-01B (0.0.2): authorized and implemented; 15 static/packaging checks passed, actual PHP/WordPress/MySQL runtime probe pending. See [POC-01B](docs/POC-01B.md). No booking enabled.
+- POC-01B (0.0.2): user-submitted runtime report blocked by conservative transport guard before any DDL, 18 checks not_checked, cleanup_required false. See [POC-01B](docs/POC-01B.md).
+- POC-01B follow-up (0.0.3): read-only transport discovery; 20 static/packaging checks passed. No new connection or write, original guard unchanged; waiting for user report. See [transport evidence](docs/POC-01B-transport.md). No booking enabled.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-POC-01A approved, test environment confirmed and POC-01B authorized on 2026-12-28. POC-01B manual pending: install ZIP 0.0.2, run explicit database probe and return redacted report; if blocked or cleanup_required, resolve before continuing. No production schema or business writes. POC-01A source c17c3077b9edfff18c2545534c273a20c5cea9cc; prior evidence 9efd8e0c0f1ae64c1d8dbf0dffa9ebd15a593518. POC-01B archive SHA-256 in its evidence document; source is the development commit containing this build. No POC-01C until accepted evidence and explicit continuation.
+POC-01A approved; test installation confirmed. POC-01B runtime 0.0.2 refused unqualified transport before creating tables, no cleanup needed. Install 0.0.3, download read-only transport JSON, review evidence before selecting a secure compatible writer approach. No POC-01C until POC-01B accepted and explicit continuation. POC-01B 0.0.2 source 81072de42e76e99f666a57e306fe19ac7aeb618d. Build 0.0.3 source is the development commit containing this status; exact ZIP hash in its evidence document.
