@@ -15,12 +15,13 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [DD-05 v1.0](docs/DD-05.md): approved pricing, period arithmetic, currency and immutable quotes by user continuation.
 - [DD-06 v1.0](docs/DD-06.md): approved financial obligations, rent schedules, deposit and payments, optional provider/webhook/refund/reconciliation design by user continuation.
 - [DD-07 v1.0](docs/DD-07.md): approved administration/reporting, location-scoped capabilities, secure guest access, audit, exports and privacy/retention by user continuation.
-- [DD-08 v0.1](docs/DD-08.md): proposed standalone WordPress frontend, protected visitor journey, native YOOtheme elements/sources and original editable element/layout presets; awaiting approval.
-- DD-09–DD-10, implementation plan, POC and implementation: not started.
+- [DD-08 v1.0](docs/DD-08.md): approved standalone WordPress frontend, protected visitor journey, native YOOtheme elements/sources and original editable element/layout presets by user continuation.
+- [DD-09 v0.1](docs/DD-09.md): proposed durable outbox/jobs, multilingual transactional mail, reminders, secure delivery, optional YT News consent bridge and unit-scoped iCalendar synchronization/diagnostics; awaiting approval.
+- DD-10, implementation plan, POC and implementation: not started.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-Review DD-08 (full standalone flow, safe native YOOtheme elements/sources/preset collection, protected routes, theme inheritance and accessibility; exact preset registration/target-version qualification outstanding). Once approved proceed to DD-09 communication/jobs/iCal. No coding before approved designs and implementation plan.
+Review DD-09 (bounded jobs independent of booking correctness, transactional mail and reminders, secure delivery envelopes, optional YT News explicit consent, iCal unit scope and conservative synchronization/conflicts). Once approved proceed to DD-10 integrated design review. No coding before approved designs and implementation plan.
