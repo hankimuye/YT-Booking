@@ -1,6 +1,6 @@
 # POC-02B — Synthetic native dynamic content
 
-Date: 2026-12-28. Build 0.0.7. Scoped native POC-02A accepted by user continuation, true no-YOOtheme runtime deferred. POC-02B authorized. Implementation candidate complete; actual runtime and manual Builder evidence pending. POC-02C native preset collection not implemented.
+Date: 2026-12-28. Build 0.0.7. Scoped native POC-02A accepted by user continuation, true no-YOOtheme runtime deferred. POC-02B authorized. Implementation candidate complete; actual user-supplied runtime evidence passed; manual Builder evidence pending. POC-02C native preset collection not implemented.
 
 ## Scope
 
@@ -25,7 +25,7 @@ Native source diagnostic is explicit admin capability/POST/nonce/HTTPS protected
 
 - 16 static and package checks passed: `python3 tests/poc02b/test_package.py /mnt/data/YT_Booking_POC_02B_0.0.7.zip /mnt/data/YT_Booking_POC_02A_0.0.6.zip`. 13 byte-identical entries from 0.0.6; including all earlier proof classes, preview element/template/icon and license.
 - 9 read-only API checks against exact reference ZIP passed: `python3 tests/poc02b/test_theme_contract.py <authorized YOOtheme 5.0.60 zip>`. Verified source.init, GraphQL schema service, memoized schema, resolver directives, query/transform, standard element field contracts, list and limit.
-- PHP unavailable locally; no PHP lint, PHP mock harness (`php tests/poc02b/catalog-test.php`) or actual WP/YOOtheme/GQL runtime executed locally. All 15 runtime check groups and actual visual editor pending. No claims based on mock execution.
+- PHP unavailable locally; no PHP lint, PHP mock harness (`php tests/poc02b/catalog-test.php`) or actual WP/YOOtheme/GQL runtime executed locally. All 15 runtime check groups passed in the actual user-supplied report (see below); actual visual editor pending. No claims based on mock execution.
 - Curated installable ZIP 22 entries, 70,790 bytes, CRC and byte comparisons passed; SHA-256 `aa35509d9ae658b06740deb710b129420b3b5e7eeea10732c24139f5e11cb878`. Only original plugin code and placeholder. No vendor ZIP or proprietary assets.
 
 ## User test on exact YOOtheme 5.0.60
@@ -36,3 +36,17 @@ Native source diagnostic is explicit admin capability/POST/nonce/HTTPS protected
 4. If the source list does not appear or report blocks, share JSON and UI observation. Do not change active theme or manually remove theme cache. Actual absent/older compatibility remains deferred. Seek acceptance after actual runtime and manual mapping/preview confirmation before POC-02C.
 
 No production readiness, actual context route, search coordination, real inventory, financial totals, API access, full schema privacy qualification or presets implied.
+
+## Actual user runtime report — 2026-12-28
+
+Build 0.0.7, source commit 9495ae0f7e39629d0012e993739f88dc52a75f53, report YT_Booking_POC_02B_sources.json generated 2026-12-28T03:46:52Z. Observed WordPress 7.2 / PHP 8.5.14 / active YOOtheme 5.0.60 exact target. Adapter registered, source registered, source_probe_passed. Verified all 15 fixed expected check IDs and safety flags against candidate.
+
+| Area | Ready |
+|---|---:|
+| Public projection, bounds, local media and anchors | 3/3 |
+| Native registration, schema/public fields, editor metadata | 3/3 |
+| GraphQL locations, filters, parent scope, invalid scope, private field rejection, schema reuse and isolation | 6/6 |
+| Native Text, Grid, Image/Button mapping | 3/3 |
+| Total | 15/15 |
+
+User-provided server-side evidence, not independent browser or agent-run qualification. Raw report not committed. Booking_enabled and real_data_used false; qualification, manual_builder_source_selection_mapping_preview_save, manual_standalone_theme not_checked. Actual visual editor field selection, Grid display, image/anchor/button preview, filter changes and save/reopen need user observations. No real-world inventory, availability/search coordination, privacy/security or production qualification implied. Recommend accepting scope after user confirms manual Builder result; await authorization of POC-02C. Deferred standalone and older-theme runtime remain open.
