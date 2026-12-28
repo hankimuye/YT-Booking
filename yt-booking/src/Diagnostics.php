@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) {
 /** Read-only metadata probe. No verification of transactions or external services. */
 final class Diagnostics
 {
-    public const VERSION = '0.0.1';
-    public const FORMAT = 'yt-booking-poc01a-diagnostics-v1';
+    public const VERSION = '0.0.2';
+    public const FORMAT = 'yt-booking-poc01b-diagnostics-v1';
     private const CAP = 'manage_options';
     private const EXPORT = 'ytb_poc01a_export';
 
@@ -45,7 +45,7 @@ final class Diagnostics
         }
         nocache_headers();
         header('Content-Type: application/json; charset=UTF-8');
-        header('Content-Disposition: attachment; filename="YT_Booking_POC_01A_diagnostics.json"');
+        header('Content-Disposition: attachment; filename="YT_Booking_POC_01B_diagnostics.json"');
         echo $json . "\n";
         exit;
     }
@@ -151,7 +151,7 @@ final class Diagnostics
         $preflight = in_array('blocked', $statuses, true) ? 'blocked' :
             (in_array('warning', $statuses, true) ? 'warning' : 'metadata_checks_passed');
         return [
-            'format' => self::FORMAT, 'build' => self::VERSION, 'round' => 'POC-01A',
+            'format' => self::FORMAT, 'build' => self::VERSION, 'round' => 'POC-01B',
             'generated_utc' => gmdate('Y-m-d\TH:i:s\Z'),
             'preflight' => $preflight, 'qualification' => 'not_checked', 'booking_enabled' => false,
             'checks' => $checks,
@@ -199,7 +199,7 @@ final class Diagnostics
             'metadata_checks_passed' => __('Metadata checks passed', 'yt-booking'),
         ];
         echo '<div class="wrap"><h1>' . esc_html__('YT Booking diagnostics', 'yt-booking') . '</h1>';
-        echo '<p>' . esc_html__('POC-01A · 0.0.1 — staging diagnostic only. No reservations, business tables, scheduled jobs or external requests.', 'yt-booking') . '</p>';
+        echo '<p>' . esc_html__('POC-01B · 0.0.2 — staging diagnostics and explicitly triggered isolated database tests. No reservations, permanent booking tables, scheduled jobs or external service requests.', 'yt-booking') . '</p>';
         echo '<p><strong>' . esc_html__('Preflight:', 'yt-booking') . '</strong> ' .
             esc_html($statusLabels[$report['preflight']]) . ' — ' .
             esc_html__('Platform qualification is not yet complete.', 'yt-booking') . '</p>';
@@ -215,6 +215,8 @@ final class Diagnostics
         echo '<input type="hidden" name="action" value="' . esc_attr(self::EXPORT) . '">';
         wp_nonce_field(self::EXPORT);
         submit_button(__('Download redacted JSON', 'yt-booking'));
-        echo '</form></div>';
+        echo '</form>';
+        \YTBooking\POC01B\DatabaseProbe::controls();
+        echo '</div>';
     }
 }

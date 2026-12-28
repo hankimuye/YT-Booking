@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.2 — POC-01B (2026-12-28)
+
+- Retains read-only platform diagnostic; adds explicit administrator-only database proof.
+- Two pinned local mysqli sessions and three isolated InnoDB probe tables.
+- Bounded rollback, commit, binary identity, row and named locks, maintenance gate,
+  DDL interruption, reconnect refusal, reentry and cleanup.
+- Separate guarded recovery for interrupted sessions; no permanent booking schema.
+- Runtime database/WordPress verification pending.
+
 ## 0.0.1 — POC-01A (2026-12-28)
 
 - Conservative WordPress 7.2 / PHP 8.3 bootstrap.

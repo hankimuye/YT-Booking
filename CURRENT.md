@@ -21,11 +21,12 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [TRACE-01 v1.0](docs/TRACE-01.md): approved with DD-10, 133/133 requirement IDs mapped, none executed.
 - [IP-01 v1.0](docs/IP-01.md): explicitly approved implementation/qualification plan, 43 small rounds.
 - [SCHEMA-01](docs/SCHEMA-01.md), [CONTRACT-01](docs/CONTRACT-01.md), [TEST-01](docs/TEST-01.md): approved planning registers, 73 logical table field candidates/10 migration groups and 186 planned proof cases; no SQL or tests executed.
-- POC-01A (0.0.1): implemented, 10 static/packaging checks passed; user-provided actual WordPress diagnostic received (15 metadata checks ready, 11 qualification checks not_checked). Positive runtime boot/export evidence recorded; negative tests and environment isolation confirmation pending. See [POC-01A evidence](docs/POC-01A.md). No booking enabled.
+- POC-01A (0.0.1): explicitly accepted by user on 2026-12-28; 10 static checks passed, user actual WordPress report 15 metadata ready, 11 not_checked. Read-only scope accepted; remaining negative/standalone/cleanup evidence tracked in [POC-01A](docs/POC-01A.md).
+- POC-01B (0.0.2): authorized and implemented; 15 static/packaging checks passed, actual PHP/WordPress/MySQL runtime probe pending. See [POC-01B](docs/POC-01B.md). No booking enabled.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-POC-01A positive diagnostic reviewed; recommend acceptance of read-only platform metadata slice, not full platform qualification. User acceptance/authorization and confirmation of a disposable nonproduction test installation or isolated database are needed before POC-01B; WordPress environment setting in submitted report is production, which may be its default even on a staging copy. No POC-01B started. Build 0.0.1 source: c17c3077b9edfff18c2545534c273a20c5cea9cc; exact archive hash in POC-01A evidence.
+POC-01A approved, test environment confirmed and POC-01B authorized on 2026-12-28. POC-01B manual pending: install ZIP 0.0.2, run explicit database probe and return redacted report; if blocked or cleanup_required, resolve before continuing. No production schema or business writes. POC-01A source c17c3077b9edfff18c2545534c273a20c5cea9cc; prior evidence 9efd8e0c0f1ae64c1d8dbf0dffa9ebd15a593518. POC-01B archive SHA-256 in its evidence document; source is the development commit containing this build. No POC-01C until accepted evidence and explicit continuation.

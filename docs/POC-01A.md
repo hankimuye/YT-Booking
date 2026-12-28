@@ -1,6 +1,6 @@
 # POC-01A — Read-only platform diagnostic
 
-Date: 2026-12-28 | Build: 0.0.1 | Status: implemented / positive runtime boot and export reported; negative checks pending
+Date: 2026-12-28 | Build: 0.0.1 | Status: accepted by user (read-only slice); remaining negative qualification checks pending
 Branch: development | IP-01 v1.0 approved
 ZIP: `YT_Booking_POC_01A_0.0.1.zip`
 SHA-256: `bf85bf6034cc292fd476e6dde7ed1e49bd505e3383eaa57ae6cefd7ba7bff607`
@@ -90,6 +90,6 @@ Build 0.0.1, format yt-booking-poc01a-diagnostics-v1; generated 2026-12-28T01:22
 - The report demonstrates positive PHP/WordPress diagnostic execution and export. The supplied data contains no visible raw DB host/name/prefix, credential, URL, path, token, or personal data. It does not demonstrate unauthorized-request rejection, deactivation/delete, below-floor or network activation refusal, standalone operation without YOOtheme, independent absence of schema/data changes, or synthetic PHP harness execution. No claim that those checks passed.
 - WordPress environment flag is production; that setting alone does not establish whether this is a live installation (it can be left at the default on staging). Confirm target isolation before any POC-01B DDL/transaction probes. Never run a probe against a customer's production data.
 
-## Next gate
+## Acceptance and next gate
 
-Positive POC-01A metadata evidence meets the narrow read-only goal; recommend acceptance of that slice, subject to explicit user acceptance/continuation. Outstanding negative/cleanup checks remain in the qualification register. POC-01B (isolated writer, transaction, locking and migration probe) is not started; require confirmation of disposable staging or isolated test DB before running. No production use.
+On 2026-12-28 the user confirmed this website is suitable for testing and building, explicitly approved POC-01A, and authorized POC-01B. The positive metadata and export evidence is accepted for this slice only; standalone/no-YOOtheme, unsupported versions, authorization/CSRF negative tests, deactivation and independent storage-diff evidence remain outstanding qualification checks. The environment setting says production, but the user has designated the installation as a development/test environment. No production use is authorized. POC-01B remains explicit opt-in, uses a separate disposable synthetic probe, and is tracked in [POC-01B](POC-01B.md).
