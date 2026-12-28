@@ -1,6 +1,6 @@
 # POC-01A — Read-only platform diagnostic
 
-Date: 2026-12-28 | Build: 0.0.1 | Status: implemented / manual and PHP runtime pending
+Date: 2026-12-28 | Build: 0.0.1 | Status: implemented / positive runtime boot and export reported; negative checks pending
 Branch: development | IP-01 v1.0 approved
 ZIP: `YT_Booking_POC_01A_0.0.1.zip`
 SHA-256: `bf85bf6034cc292fd476e6dde7ed1e49bd505e3383eaa57ae6cefd7ba7bff607`
@@ -58,8 +58,8 @@ No compatibility is claimed, no schema version is assigned.
   for WordPress integration.
 - PLAT-01 (install), PLAT-03 (older platform refusal), PLAT-12 (permissions,
   redaction, network activation) only partial source/packaging evidence;
-  real installation, incompatibility and negative cases remain pending.
-- No production or staging site was accessed or changed; no live data used.
+  positive runtime installation/export evidence now received (see below); incompatibility and negative cases remain pending.
+- No site was accessed or changed by the assistant. The user supplied a redacted diagnostic from their installation.
 
 ## Manual staging acceptance
 
@@ -81,9 +81,15 @@ No compatibility is claimed, no schema version is assigned.
    Actual independent database snapshot/diff is outstanding unless tester
    supplies it; do not scan or modify unrelated tables.
 
+## User-supplied runtime evidence (reviewed 2026-12-28)
+
+Build 0.0.1, format yt-booking-poc01a-diagnostics-v1; generated 2026-12-28T01:22:41Z. The user returned a valid report from the plugin. The raw report is not committed; only its findings relevant to platform qualification are recorded here.
+
+- 15 metadata checks ready; no blocked or warning checks. 11 deliberately not_checked. Preflight metadata_checks_passed; qualification not_checked; booking_enabled false.
+- WordPress/PHP and active optional YOOtheme meet the specified floors. The database is the separately planned MySQL-compatible 8.0 candidate, not a qualified production engine/version. 64-bit PHP, MySQLi, required functions, crypto candidates, configured utf8mb4, candidate prefix, HTTPS on the admin request, cron setting and mail function are present. Single site.
+- The report demonstrates positive PHP/WordPress diagnostic execution and export. The supplied data contains no visible raw DB host/name/prefix, credential, URL, path, token, or personal data. It does not demonstrate unauthorized-request rejection, deactivation/delete, below-floor or network activation refusal, standalone operation without YOOtheme, independent absence of schema/data changes, or synthetic PHP harness execution. No claim that those checks passed.
+- WordPress environment flag is production; that setting alone does not establish whether this is a live installation (it can be left at the default on staging). Confirm target isolation before any POC-01B DDL/transaction probes. Never run a probe against a customer's production data.
+
 ## Next gate
 
-Await staging report and acceptance; resolve any implementation failures first.
-POC-01B (isolated writer, transaction, locking and migration probe) is not
-started and requires explicit continuation following the POC-01A evidence
-review. No production use.
+Positive POC-01A metadata evidence meets the narrow read-only goal; recommend acceptance of that slice, subject to explicit user acceptance/continuation. Outstanding negative/cleanup checks remain in the qualification register. POC-01B (isolated writer, transaction, locking and migration probe) is not started; require confirmation of disposable staging or isolated test DB before running. No production use.
