@@ -1,6 +1,6 @@
 # POC-01B — TransIP shared-hosting test transport candidate
 
-Date: 2026-12-28 | Build 0.0.4 | Status: implemented / actual probe pending
+Date: 2026-12-28 | Build 0.0.4 | Status: actual scoped runtime probe passed / awaiting acceptance
 Branch: development | POC-01B still in qualification
 Archive: `YT_Booking_POC_01B_0.0.4.zip`
 SHA-256: `ff5bbb42122ae314eb771f02df1567c35827bb00f5371bd1a08416d77bc6a6d5`
@@ -99,3 +99,11 @@ Only standard shared-hosting test qualification fits the narrow scope.
    report remains available without any additional connection.
 
 No POC-01C until acceptance and explicit continuation.
+
+## Actual result (user-supplied, 2026-12-28)
+
+Source commit 11f6b37c53086fb4ea98215b8815ca9dcea23472, build 0.0.4, report format yt-booking-poc01b-database-v1, generated 2026-12-28T02:04:58Z. Mode probe; user explicitly opted into the TransIP test route. WP and PHP floors met; MySQL-compatible 8.0 candidate observed (version 8.0.46), mysqlnd, transip_shared_tcp_candidate. Original complete report remains with user; no credentials, host or raw server identity are committed.
+
+All 19 reported checks ready: writer_configuration, writer_identity, independent_sessions, session_settings, exclusive_named_lock, probe_names_available, probe_schema, binary_unique_key, transaction_rollback, transaction_commit, row_lock_timeout, shared_gate_drain, maintenance_admission, ddl_before_journal, disconnect_rollback, named_lock_reentry, migration_resume, migration_replay, cleanup. Outcome probe_passed, cleanup_required false, booking_enabled false. Cleanup is verified by the probe's reserved-name metadata checks, not an independent database-wide diff. No recovery action required for this run.
+
+This is actual runtime evidence (user-supplied, not an agent-run DB), on the selected candidate only; it supplements 24 local static/packaging checks. Scope: successful same configured writer/session checks, two-session synthetic InnoDB/binary uniqueness/rollback/commit/locking, maintenance gate, intentionally interrupted DDL before journaling, explicit disconnect rollback and journal/lock replay, owned table cleanup. No end-to-end booking or production schema, actual process kill, uncertain commit recovery, contention/scale, cross-engine MySQL 8.4/MariaDB 10.11+, negative/adversarial environment or PHP minimum matrix proof is claimed. The PHP harness remains unexecuted locally. Database TLS not_encrypted, network_isolation_verified false and qualification not_checked as designed; no general/provider-wide security or production transport certification. Recommend acceptance of POC-01B's narrow probe slice; await explicit user approval before POC-01C.

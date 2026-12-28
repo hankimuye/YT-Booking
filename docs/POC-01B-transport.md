@@ -90,3 +90,5 @@ Next decision: establish hosting provider and whether declared private/internal 
 ## Provider confirmation and scoped next test
 
 The user confirmed TransIP. Provider documentation indicates shared-hosting DB access is restricted to its hosted website or phpMyAdmin and documents the .db.transip.me naming shape. A specific test-only path, requiring per-action operator confirmation and strict existing configuration/connection match, is implemented in 0.0.4. See [POC-01B-transip](POC-01B-transip.md). Provider access restrictions are not evidence of encrypted traffic or independent network isolation; production transport remains unqualified. Other nonlocal providers still fail closed; arbitrary remote endpoints never permitted. No customer data or permanent booking schema authorized.
+
+The subsequent 0.0.4 test returned probe_passed with 19 ready and cleanup_required false. See [POC-01B-transip](POC-01B-transip.md). The operator-confirmed known test transport permitted the synthetic probe and matched writer/session identity; TLS and independent network isolation are still not qualified. No general nonlocal mode or production security decision inferred.

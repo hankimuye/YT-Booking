@@ -1,6 +1,6 @@
 # POC-01B — Isolated database qualification
 
-Date: 2026-12-28 | Build: 0.0.2 | Status: runtime blocked before DDL; transport discovery follow-up pending
+Date: 2026-12-28 | Build: 0.0.2 | Status: 0.0.4 scoped runtime probe passed; awaiting acceptance
 Branch: development | POC-01A explicitly accepted, test installation confirmed, POC-01B explicitly authorized
 ZIP: `YT_Booking_POC_01B_0.0.2.zip`
 SHA-256: `3a25e67dc64f362402b03109ceec5dca9f26352357db387a3ee3b344bb9a9f88`
@@ -164,4 +164,8 @@ Transport evidence received: see [POC-01B-transport](POC-01B-transport.md). Exis
 
 ## TransIP shared-hosting test candidate (0.0.4)
 
-User confirmed TransIP and provider documentation describes database endpoints restricted from external servers and the .db.transip.me hostname pattern. See [scoped transport decision and new test instructions](POC-01B-transip.md). The 0.0.4 probe adds this single provider-specific, explicit test-only route (default remains local-only); existing WordPress session transport, exact configured endpoint and actual writer identity must agree. No TLS downgrade or arbitrary nonlocal mode; production transport qualification remains not_checked. The 19 SQL/session/migration/cleanup checks are unchanged; actual execution still pending.
+User confirmed TransIP and provider documentation describes database endpoints restricted from external servers and the .db.transip.me hostname pattern. See [scoped transport decision and new test instructions](POC-01B-transip.md). The 0.0.4 probe adds this single provider-specific, explicit test-only route (default remains local-only); existing WordPress session transport, exact configured endpoint and actual writer identity must agree. No TLS downgrade or arbitrary nonlocal mode; production transport qualification remains not_checked. The 19 SQL/session/migration/cleanup checks are unchanged; actual execution now reported successful in the scoped test below.
+
+## Actual user runtime result — 0.0.4 (2026-12-28)
+
+Source 11f6b37c53086fb4ea98215b8815ca9dcea23472; report generated 2026-12-28T02:04:58Z. User supplied the JSON from their designated test installation. Outcome probe_passed, all 19 checks ready, cleanup_required false, booking_enabled false. The exact report is not committed; see [POC-01B-transip](POC-01B-transip.md) for the scoped evidence and outstanding constraints. Earlier protective refusals remain valid historical evidence. Recommend POC-01B acceptance for this test target only. No production qualification, remote TLS adapter or other database engine claimed. PLC/PLAT full-case register stays planned until all required evidence is completed. POC-01C requires explicit authorization after acceptance.
