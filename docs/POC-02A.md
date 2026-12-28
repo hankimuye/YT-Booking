@@ -1,6 +1,6 @@
 # POC-02A — Early native visual integration
 
-Date: 2026-12-28. Build 0.0.6. POC-01C explicitly accepted; POC-02A authorized. Implementation candidate complete for this thin slice. User-supplied native server-side runtime evidence passed; manual browser editor and separate standalone runtime evidence pending. No POC-02B dynamic sources, POC-02C presets or business feature implementation.
+Date: 2026-12-28. Build 0.0.6. POC-01C explicitly accepted; POC-02A authorized. Implementation candidate complete for this thin slice. User-supplied native server-side runtime evidence passed; manual Builder success subsequently user-confirmed; separate standalone runtime evidence pending. No POC-02B dynamic sources, POC-02C presets or business feature implementation.
 
 ## Reference and integration design
 
@@ -46,3 +46,7 @@ Build 0.0.6, candidate source commit 26a9ad79d3325038506619a849e242c7b4f22538. U
 | Native registration, serialized editor metadata, native render, settings applied | 4/4 |
 
 Report flags booking_enabled and real_data_used false. Qualification, manual_editor_insert_edit_save_preview and manual_standalone_theme each not_checked. Accordingly automated server-side exact-target proof passed; interactive Builder insertion/edit/save/reopen/preview and true absent-theme proof are not established. No raw report committed. Ask for the user's manual observations, and qualify actual standalone on a safe separate/disposable target; no unapproved theme transition. No full production, matrix, or POC-02A formal acceptance claim yet. Await user acceptance before POC-02B.
+
+## Manual editor confirmation — 2026-12-28
+
+Asked whether the inserted element worked when edited and saved in YOOtheme Builder, user replied: “Yes. Yootheme presets worked.” Record this as user-reported success of the POC-02A native Builder test; no independent UI inspection or extra test details claimed. The JSON remains the server-side snapshot with its original manual fields not_checked. This candidate registers an original read-only element, not the native preset library feature planned for POC-02C; do not infer preset library qualification. Actual separate non-YOOtheme and older-theme runtime tests remain outstanding. Recommend scoped native POC-02A acceptance with explicit deferral or completion of standalone runtime qualification; await acceptance and authorization of POC-02B.
