@@ -1,6 +1,6 @@
 # POC-02A — Early native visual integration
 
-Date: 2026-12-28. Build 0.0.6. POC-01C explicitly accepted; POC-02A authorized. Implementation candidate complete for this thin slice. Live PHP/WordPress/YOOtheme editor and separate standalone runtime evidence pending. No POC-02B dynamic sources, POC-02C presets or business feature implementation.
+Date: 2026-12-28. Build 0.0.6. POC-01C explicitly accepted; POC-02A authorized. Implementation candidate complete for this thin slice. User-supplied native server-side runtime evidence passed; manual browser editor and separate standalone runtime evidence pending. No POC-02B dynamic sources, POC-02C presets or business feature implementation.
 
 ## Reference and integration design
 
@@ -23,7 +23,7 @@ Explicit capability/POST/nonce/HTTPS-guarded admin action checks own shortcode r
 
 - 16 static/package checks passed: `python3 tests/poc02a/test_package.py /mnt/data/YT_Booking_POC_02A_0.0.6.zip /mnt/data/YT_Booking_POC_01C_0.0.5.zip`.
 - 7 read-only reference API checks passed: `python3 tests/poc02a/test_theme_contract.py <authorized 5.0.60 zip>`. Confirms version header, module/service API, theme setup, registration, serialization, wrapper signature; no theme execution.
-- PHP not available locally: no PHP lint, mock harness or actual WordPress/YOOtheme runtime claimed. PHP mock harness `tests/poc02a/adapter-test.php` prepared for exact, inactive, older, future, collision, shortcode_collision, missing_app and negative access guard cases; not executed. Separate live qualification of unsupported/absent theme and editor lifecycle outstanding.
+- PHP not available locally: no local PHP lint or mock harness execution claimed; actual server-side WordPress/YOOtheme user report passed (see below). PHP mock harness `tests/poc02a/adapter-test.php` prepared for exact, inactive, older, future, collision, shortcode_collision, missing_app and negative access guard cases; not executed. Separate live qualification of unsupported/absent theme and editor lifecycle outstanding.
 - ZIP exact manifest, CRC and byte comparisons passed, 18 files, 56,030 bytes, SHA-256 `20959ee01fc5b159cda7c2cd8be2eb7de368771801ed20b7b069ac4546900f6f`. No licensed vendor content in archive.
 
 ## Manual user verification
@@ -35,3 +35,14 @@ Explicit capability/POST/nonce/HTTPS-guarded admin action checks own shortcode r
 5. Review actual reports/manual editor evidence and request scoped acceptance before POC-02B. No repeat of accepted technical probes.
 
 No production readiness, real inventory, actual searches, financial calculations in UI, third-party payment integration, native dynamic source/preset registration, cross-version matrix, user access/privacy qualification or booking lifecycle implied.
+
+## Actual user-supplied runtime evidence — 2026-12-28
+
+Build 0.0.6, candidate source commit 26a9ad79d3325038506619a849e242c7b4f22538. User supplied YT_Booking_POC_02A_integration.json, generated 2026-12-28T03:05:32Z. Observed WordPress 7.2, PHP 8.5.14, active YOOtheme 5.0.60 (exact target), adapter registered. Outcome native_probe_passed, 8/8 checks ready. Verified IDs and safety flags against candidate.
+
+| Channel | Ready checks |
+|---|---:|
+| Shortcode registration, standalone render/settings, escape and allowlist | 4/4 |
+| Native registration, serialized editor metadata, native render, settings applied | 4/4 |
+
+Report flags booking_enabled and real_data_used false. Qualification, manual_editor_insert_edit_save_preview and manual_standalone_theme each not_checked. Accordingly automated server-side exact-target proof passed; interactive Builder insertion/edit/save/reopen/preview and true absent-theme proof are not established. No raw report committed. Ask for the user's manual observations, and qualify actual standalone on a safe separate/disposable target; no unapproved theme transition. No full production, matrix, or POC-02A formal acceptance claim yet. Await user acceptance before POC-02B.
