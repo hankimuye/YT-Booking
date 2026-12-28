@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.6 — POC-02A (2026-12-28)
+
+- Optional native read-only YT Booking Preview element using original fixtures,
+  theme card/plain styling, editable heading/level and sample rate visibility.
+- Independent WordPress shortcode, mounted only when explicitly inserted.
+- Guarded integration report; manual insertion/edit/save/preview and
+  true standalone/older-theme runtime evidence pending.
+- POC-01C accepted; no change to database or core proof primitives.
+
 ## 0.0.5 — POC-01C (2026-12-28)
 
 - Administrator-triggered synthetic in-memory checks of cryptography and

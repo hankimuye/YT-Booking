@@ -1,0 +1,37 @@
+# POC-02A — Early native visual integration
+
+Date: 2026-12-28. Build 0.0.6. POC-01C explicitly accepted; POC-02A authorized. Implementation candidate complete for this thin slice. Live PHP/WordPress/YOOtheme editor and separate standalone runtime evidence pending. No POC-02B dynamic sources, POC-02C presets or business feature implementation.
+
+## Reference and integration design
+
+Approved IP-01 POC-02A, PUB-09/PUB-13 thin slice and DD-08. Previous actual POC-01A report showed active YOOtheme 5.0.60. Read-only inspection of the user's exact licensed reference ZIP yootheme_wp_5.0.60.zip (SHA-256 f47a8f7e62d781f14e35027d9ab981f3b1cfaef6f360f760c0565bab8cc1b110; header version verified). Reference used solely to verify module/service and view API signatures; no vendor source, layout, asset or ZIP copied into plugin/repository. Official developer docs confirm builder service extension and element definitions:
+- https://yootheme.com/docs/wordpress/developers-modules
+- https://yootheme.com/docs/wordpress/developers-elements
+- https://yootheme.com/docs/wordpress/developers-starter-plugin
+
+WordPress after_setup_theme priority 20 (after active parent/child setup); require supported active parent theme metadata (5.0.60 or higher stable numerical version), already loaded YOOtheme Application and available Builder. Application::getInstance()->load loads only original module; module extends Builder service. Unique type ytb_booking_preview registered through addType after getType collision check; no mutation of native types or theme files. Lazy service registration and already-resolved service supported by reference service extender. Missing/inactive, older, unknown version/API or collision prevents native registration without disabling shortcode. Later versions allowed as candidates but report distinguishes them from exact target. No direct YOOtheme autoload on non-YOOtheme theme. Actual live behavior not claimed until user evidence.
+
+## Feature slice
+
+One **YT Booking Preview** element in Custom. Original fictional Garden Studio (Portugal, EUR 75.00/night), Harbour Suite (USA, USD 140.00/night), Hill Cottage (Spain, EUR 900.00/month). Fixed allowlisted fixture, plain-text heading override (160-byte bound), sample rate visibility, native theme card/plain presentation and semantic heading H2/H3/H4. Native element retains normal Builder wrapper attributes and uses active theme UIkit card/typography classes, no hard-coded colors or bundled third-party CSS/JS; unique original icon. Shared renderer generates semantic article content; standalone shortcode `[yt_booking_preview fixture="cottage" show_rate="1"]` with optional heading, heading_tag and same fixture/rate settings. Standalone intentionally does not emulate YOOtheme card styling or depend on Builder; ordinary WordPress theme typography. No custom block needed for this round (WordPress core Shortcode block is sufficient).
+
+All fixtures are marked demo-only. Unknown fixture falls back to demo studio; invalid heading/level falls back safely, rate is fixed fixture value not an override. All displayed strings translated/escaped, no arbitrary HTML, nested shortcode execution, customer data, availability, pricing engine, forms or real booking. No plugin-owned storage, schema, new scheduled task, network or provider request. Existing six database/core primitive sources unchanged (byte comparisons to 0.0.5).
+
+Explicit capability/POST/nonce/HTTPS-guarded admin action checks own shortcode registration, standalone render/settings/escaping and actual native service type/serialized metadata/fixed element renders/settings. Does not execute a colliding shortcode. Redacted states only; no rendered markup, secrets, page identity or exception details in report. Server-side tests cannot prove that browser editor UI works or that non-YOOtheme site was tested. Not_checked manual fields retained.
+
+## Verification
+
+- 16 static/package checks passed: `python3 tests/poc02a/test_package.py /mnt/data/YT_Booking_POC_02A_0.0.6.zip /mnt/data/YT_Booking_POC_01C_0.0.5.zip`.
+- 7 read-only reference API checks passed: `python3 tests/poc02a/test_theme_contract.py <authorized 5.0.60 zip>`. Confirms version header, module/service API, theme setup, registration, serialization, wrapper signature; no theme execution.
+- PHP not available locally: no PHP lint, mock harness or actual WordPress/YOOtheme runtime claimed. PHP mock harness `tests/poc02a/adapter-test.php` prepared for exact, inactive, older, future, collision, shortcode_collision, missing_app and negative access guard cases; not executed. Separate live qualification of unsupported/absent theme and editor lifecycle outstanding.
+- ZIP exact manifest, CRC and byte comparisons passed, 18 files, 56,030 bytes, SHA-256 `20959ee01fc5b159cda7c2cd8be2eb7de368771801ed20b7b069ac4546900f6f`. No licensed vendor content in archive.
+
+## Manual user verification
+
+1. Replace 0.0.5 with 0.0.6 on designated test site, leave supported YOOtheme 5.0.60 active.
+2. WordPress admin → YT Booking → Visual integration qualification (POC-02A) → Run visual integration checks and download JSON. Share YT_Booking_POC_02A_integration.json. Expect native_probe_passed, 8/8 ready, exact_target true, booking_enabled false, real_data_used false. Other versions not full exact-target proof; if blocked send JSON.
+3. On a new draft test page open YOOtheme Builder, add element → Custom → YT Booking Preview. Verify demo studio and styled card. Change fixture to Hill Cottage and inspect EUR 900.00 per month; change heading, toggle rate off/on, choose Plain/card, choose heading level. Save draft, reopen and confirm values persist and preview matches. Test second instance if desired; preserve pre-existing page/layouts. No real booking action. Provide screenshot or observations; no need to publish.
+4. On an ordinary WP draft (not built with YOOtheme) add core Shortcode block with `[yt_booking_preview fixture="suite" show_rate="1"]`; preview and verify fictional display. This exercises standalone shortcode even with theme active, but cannot prove native-free runtime. On a separate disposable WP 7.2/PHP 8.3+ installation or an explicitly authorized safe temporary default-theme test, verify shortcode and run integration JSON again; expect standalone_probe_passed, 4/8 ready, 4 native not_checked, active false. Do not change production theme or intentionally downgrade to an insecure older theme for this proof. Older-theme safe gate covered by source inspection and unrun mock test; actual evidence can be obtained on appropriately isolated version matrix later.
+5. Review actual reports/manual editor evidence and request scoped acceptance before POC-02B. No repeat of accepted technical probes.
+
+No production readiness, real inventory, actual searches, financial calculations in UI, third-party payment integration, native dynamic source/preset registration, cross-version matrix, user access/privacy qualification or booking lifecycle implied.

@@ -2,12 +2,24 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.5
+Stable tag: 0.0.6
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A standalone accommodation and rental booking plugin under development.
 Optional YOOtheme Pro 5.0.60+ integration is planned.
+
+== POC-02A ==
+Original read-only YT Booking Preview element for active YOOtheme Pro 5.0.60+
+(parent version checked, including child theme) and independent WordPress
+shortcode [yt_booking_preview fixture="cottage" show_rate="1"].
+Use draft test pages only. Native settings: fixed fixture, heading override,
+rate visibility, theme card/plain and heading level. Standalone inherits
+normal WordPress theme typography; no YOOtheme CSS or JavaScript dependency.
+The demo content is explicitly fictional; no availability or booking action.
+No vendor files, live data or schema changes. Under YT Booking, click Run
+visual integration checks and download JSON; manual editor and actual
+non-YOOtheme test still required. No need to repeat accepted earlier probes.
 
 == POC-01C ==
 Upgrade from 0.0.4; open YT Booking > Core technical qualification.

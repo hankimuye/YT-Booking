@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: YT Booking
- * Description: POC-01C — staging technical qualification; isolated database and synthetic core probes. No booking features yet.
- * Version: 0.0.5
+ * Description: POC-02A — synthetic visual integration proof plus technical diagnostics. No booking functionality yet.
+ * Version: 0.0.6
  * Requires at least: 7.2
  * Requires PHP: 8.3
  * License: GPL-3.0-only
@@ -54,6 +54,12 @@ if ($ytb_block !== '') {
 }
 unset($ytb_block);
 
+// Standalone shortcode and optional native hook work in front end and editor requests.
+require_once __DIR__ . '/src/POC02A/Preview.php';
+require_once __DIR__ . '/src/POC02A/NativeAdapter.php';
+\YTBooking\POC02A\Preview::register();
+\YTBooking\POC02A\NativeAdapter::register();
+
 if (is_admin()) {
     require_once __DIR__ . '/src/Diagnostics.php';
     require_once __DIR__ . '/src/DatabaseProbe.php';
@@ -66,4 +72,6 @@ if (is_admin()) {
     \YTBooking\POC01B\DatabaseProbe::register();
     \YTBooking\POC01B\TransportDiagnostics::register();
     \YTBooking\POC01C\CoreProbe::register();
+    require_once __DIR__ . '/src/POC02A/IntegrationProbe.php';
+    \YTBooking\POC02A\IntegrationProbe::register();
 }

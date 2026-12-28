@@ -1,6 +1,6 @@
 # POC-01C — Core technical primitives
 
-Date: 2026-12-28. Candidate build 0.0.5. POC-01B accepted and POC-01C authorized by the user. Status: implementation complete for this proof slice; actual PHP/WordPress runtime evidence received and passed; user acceptance pending. No POC-02 implementation.
+Date: 2026-12-28. Candidate build 0.0.5. POC-01B accepted and POC-01C authorized by the user. Status: implementation complete for this proof slice; actual PHP/WordPress runtime evidence received, passed and explicitly accepted by user. POC-02A authorized.
 
 ## Scope and design
 
@@ -49,4 +49,8 @@ Build 0.0.5, source commit f7ba3ee3bfc07e2252094e0208737eb94881ccfe; user-provid
 
 Observed WordPress 7.2, PHP 8.5.14 (64-bit), timezone data 2026.6, Sodium available. WP key constants defined (presence only). Report flags booking_enabled, database_probe_run, real_data_used and actual_site_keys_used all false; qualification and live_key_qualification not_checked. No actual key lifecycle or production readiness established. This is a report supplied by the user, not an agent-run server test. Raw report not committed. No DB rerun required.
 
-Recommend scoped POC-01C acceptance, pending explicit user approval. Remaining evidence includes four standalone negative access guards, version/engine matrix, production secret handling/rotation/restore, full currency dataset and all later integration/security and business tests. Next authorized round after acceptance: POC-02A, early native YOOtheme adapter with synthetic read-only element and standalone fallback on the exact supported theme version. No POC-02 implementation yet.
+Scoped acceptance recommended and subsequently approved (see below). Remaining evidence includes four standalone negative access guards, version/engine matrix, production secret handling/rotation/restore, full currency dataset and all later integration/security and business tests. Next authorized round after acceptance: POC-02A, early native YOOtheme adapter with synthetic read-only element and standalone fallback on the exact supported theme version. No POC-02 implementation yet.
+
+## Acceptance — 2026-12-28
+
+The user explicitly approved POC-01C and authorized POC-02A (`I approve POC-01C. Continue with POC-02A.`). Accepted scope is the user-supplied 37/37 ready, 202 assertions synthetic proof. Evidence-only commit 2092ebc033e4c43c9d6e480c2176be1391a14f9b. No production key/security, full currency or full compatibility qualification. No need to repeat the 0.0.5 probe.
