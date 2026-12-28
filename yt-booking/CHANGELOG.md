@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.4 — POC-01B TransIP transport candidate (2026-12-28)
+
+- Explicit per-action TransIP shared-webhosting test confirmation and exact
+  provider-documented hostname shape; standard existing non-TLS TCP only.
+- Same configured endpoint and writer identity verified for each new session;
+  no arbitrary remote access or transport fallback.
+- Network isolation/production security qualification remains outstanding.
+
 ## 0.0.3 — POC-01B transport discovery (2026-12-28)
 
 - Administrator-only, POST/nonce/HTTPS-protected transport metadata download.

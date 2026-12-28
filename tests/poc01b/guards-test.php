@@ -67,4 +67,21 @@ $_SERVER['REQUEST_METHOD']='POST';
 deny([T::class,'download'],403,'transport nonce');
 $nonce=true; $ssl=false;
 deny([T::class,'download'],400,'transport HTTPS required');
+$host = 'test-site.db.transip.me';
+verify(P::isTransipEndpoint($host, [$host,null,null,false]), 'documented provider endpoint');
+verify(P::isTransipEndpoint('A.db.transip.me', ['A.db.transip.me',null,null,false]), 'case-insensitive DNS shape');
+verify(!P::isTransipEndpoint($host, [$host,3306,null,false]), 'explicit port not allowed');
+verify(!P::isTransipEndpoint($host, [$host,null,'/tmp/mysql.sock',false]), 'socket not allowed');
+verify(!P::isTransipEndpoint($host, [$host,null,null,true]), 'IPv6 parse not allowed');
+verify(!P::isTransipEndpoint($host, ['another.db.transip.me',null,null,false]), 'different parsed host refused');
+verify(!P::isTransipEndpoint($host, ['host'=>$host,'port'=>null,'socket'=>null,'ipv6'=>false]), 'non-list refused');
+foreach (['db.transip.me','db.example.invalid','abc.db.transip.me.evil.invalid',
+          'abc.evil-db.transip.me','-abc.db.transip.me','abc-.db.transip.me','abc.db.transip.me.',
+          'p:abc.db.transip.me','127.0.0.1','abc.xyz.db.transip.me'] as $bad) {
+    verify(!P::isTransipEndpoint($bad, [$bad,null,null,false]), 'endpoint refused');
+}
+verify(P::matchesTransipTcpInfo($host, $host . ' via TCP/IP'), 'exact observed endpoint');
+verify(!P::matchesTransipTcpInfo($host, 'another.db.transip.me via TCP/IP'), 'different endpoint refused');
+verify(!P::matchesTransipTcpInfo($host, $host . ' via UNIX socket'), 'different transport refused');
+verify(!P::matchesTransipTcpInfo($host, null), 'unknown transport refused');
 echo "$count synthetic assertions passed\n";

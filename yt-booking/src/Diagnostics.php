@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 /** Read-only metadata probe. No verification of transactions or external services. */
 final class Diagnostics
 {
-    public const VERSION = '0.0.3';
+    public const VERSION = '0.0.4';
     public const FORMAT = 'yt-booking-poc01b-diagnostics-v1';
     private const CAP = 'manage_options';
     private const EXPORT = 'ytb_poc01a_export';
@@ -199,7 +199,7 @@ final class Diagnostics
             'metadata_checks_passed' => __('Metadata checks passed', 'yt-booking'),
         ];
         echo '<div class="wrap"><h1>' . esc_html__('YT Booking diagnostics', 'yt-booking') . '</h1>';
-        echo '<p>' . esc_html__('POC-01B · 0.0.3 — staging diagnostics and explicitly triggered isolated database tests. No reservations, permanent booking tables, scheduled jobs or external service requests.', 'yt-booking') . '</p>';
+        echo '<p>' . esc_html__('POC-01B · 0.0.4 — staging diagnostics and explicitly triggered isolated database tests. No reservations, permanent booking tables, scheduled jobs or external service requests.', 'yt-booking') . '</p>';
         echo '<p><strong>' . esc_html__('Preflight:', 'yt-booking') . '</strong> ' .
             esc_html($statusLabels[$report['preflight']]) . ' — ' .
             esc_html__('Platform qualification is not yet complete.', 'yt-booking') . '</p>';

@@ -129,6 +129,7 @@ final class TransportDiagnostics
             'configured_host_kind' => 'unknown',
             'explicit_port' => null,
             'explicit_socket' => null,
+            'documented_transip_endpoint_shape' => null,
         ];
         $connection = [
             'existing_handle_available' => false,
@@ -149,6 +150,7 @@ final class TransportDiagnostics
                     $config['configured_host_kind'] = self::hostKind($host[0]);
                     $config['explicit_port'] = $host[1] !== null;
                     $config['explicit_socket'] = is_string($host[2]) && $host[2] !== '';
+                    $config['documented_transip_endpoint_shape'] = DatabaseProbe::isTransipEndpoint(DB_HOST, $host);
                 } else {
                     $config['host_parse'] = 'unparsed';
                 }

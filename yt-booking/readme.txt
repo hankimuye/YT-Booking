@@ -2,7 +2,7 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.3
+Stable tag: 0.0.4
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,19 +12,24 @@ Optional YOOtheme Pro 5.0.60+ integration is planned.
 == POC-01B ==
 For an isolated, authorized test WordPress installation only. No booking
 functionality or permanent business tables, no scheduled jobs or provider calls.
-Network and multisite database probes are unsupported.
-Upgrade from 0.0.1 or 0.0.2 through Plugins > Add New > Upload Plugin, replace current,
+Network-wide activation and multisite database probes are unsupported.
+Upgrade from a prior POC through Plugins > Add New > Upload Plugin, replace current,
 then open YT Booking in admin. Metadata diagnostics remain available.
 If the existing writer configuration was blocked, first click Download database
 transport JSON (read-only). This inspects only the current WordPress connection
 and never opens a new connection or creates tables.
-For a supported configuration, tick the test confirmation and click Run database
-probe and download JSON.
+For a supported configuration, tick the test confirmation. On TransIP shared
+webhosting only, also tick the separate TransIP test confirmation, then click
+Run database probe and download JSON.
 The probe uses two dedicated nonpersistent sessions, three reserved synthetic
 InnoDB tables, bounded transactions and locking, a reversible migration proof,
-and automatic cleanup. Requires standard WordPress wpdb with local socket or
-loopback transport, no custom client flags/drop-ins/TLS adapter. If the existing
-configuration cannot safely be reproduced, the report blocks without probing.
+and automatic cleanup. Requires standard WordPress wpdb with local socket/loopback or an explicitly
+confirmed TransIP shared-webhosting test endpoint matching the documented
+*.db.transip.me pattern, same existing non-TLS TCP session and default flags.
+The TransIP checkbox is per action, not a persistent production security
+setting. No arbitrary remote host, custom client flags/drop-ins/TLS adapter.
+If the existing configuration cannot be matched, the report blocks without
+probing. Never enable this test for public or unknown network paths.
 If the run is interrupted or cleanup is incomplete, use the separate confirmed
 recovery operation. It removes only verified POC-owned tables. Do not delete
 the plugin before recovery if the report says cleanup is required.
@@ -32,6 +37,9 @@ No raw database identity, names, prefix, credentials or errors in reports.
 Passed checks are scoped probe results, not complete platform qualification.
 
 == Changelog ==
+= 0.0.4 =
+* Narrow, explicit TransIP shared-webhosting test transport candidate.
+* No production transport qualification or broadened arbitrary remote mode.
 = 0.0.3 =
 * Read-only transport discovery after a conservative pre-DDL adapter refusal.
 * No changes to database writer permission, transport security or probe logic.

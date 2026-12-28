@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Booking
  * Description: POC-01B — staging platform diagnostics and explicit isolated database probe. No booking features yet.
- * Version: 0.0.3
+ * Version: 0.0.4
  * Requires at least: 7.2
  * Requires PHP: 8.3
  * License: GPL-3.0-only

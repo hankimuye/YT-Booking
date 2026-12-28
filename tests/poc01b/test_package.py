@@ -29,7 +29,7 @@ class POC01B(unittest.TestCase):
                 self.assertEqual(archive.read(p), (ROOT / p).read_bytes())
 
     def test_minimum_version_and_license(self):
-        for header in ("Version: 0.0.3", "Requires at least: 7.2", "Requires PHP: 8.3",
+        for header in ("Version: 0.0.4", "Requires at least: 7.2", "Requires PHP: 8.3",
                        "License: GPL-3.0-only", "Text Domain: yt-booking"):
             self.assertIn(header, ENTRY)
         self.assertIn("Version 3, 29 June 2007", (ROOT / "yt-booking/LICENSE").read_text())
@@ -208,11 +208,58 @@ class POC01B(unittest.TestCase):
         self.assertIn("$cipher === '' ? 'not_encrypted' : 'encrypted'", TRANSPORT)
         self.assertIn("['TLSv1', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3']", TRANSPORT)
 
-    def test_discovery_does_not_relax_normal_probe_guard(self):
+    def test_discovery_does_not_run_or_auto_enable_probe(self):
         self.assertIn("in_array($host[0], ['localhost', '127.0.0.1', '::1'], true)", PROBE)
+        self.assertIn("self::isTransipEndpoint(DB_HOST, $host)", PROBE)
         self.assertIn("'remote_or_custom_transport_unsupported'", PROBE)
         self.assertIn("!$this->owns($s)", PROBE)
         self.assertNotIn("TransportDiagnostics::report()", PROBE)
+
+
+    def test_transip_confirmation_is_separate_and_request_scoped(self):
+        action = section(PROBE, "private static function download", "public static function tableNames")
+        self.assertIn("name=\"ytb_transip_confirm\" value=\"yes\"", PROBE)
+        self.assertIn("($_POST['ytb_transip_confirm'] ?? null) === 'yes'", action)
+        self.assertLess(action.index("check_admin_referer"), action.index("$transipConfirmed ="))
+        self.assertLess(action.index("$_POST['ytb_confirm']"), action.index("$transipConfirmed ="))
+        self.assertIn("run($recovery, $transipConfirmed)", action)
+        self.assertIn("bool $transipConfirmed = false", PROBE)
+        self.assertIn("transip_test_confirmation_required", PROBE)
+
+    def test_transip_endpoint_match_is_strict_and_provider_specific(self):
+        match = section(PROBE, "public static function isTransipEndpoint", "public static function matchesTransipTcpInfo")
+        self.assertIn("array_is_list($parsed)", match)
+        self.assertIn("($parsed[0] ?? null) !== $configured", match)
+        self.assertIn("$parsed[1] !== null", match)
+        self.assertIn("$parsed[2] !== null", match)
+        self.assertIn("$parsed[3] !== false", match)
+        self.assertIn(r"\.db\.transip\.me$/iD", match)
+        self.assertIn("isTransipEndpoint(DB_HOST, $hostData)", PROBE)
+        self.assertIn("self::isTransipEndpoint(DB_HOST, $host)", PROBE)
+        self.assertIn("strcasecmp($info, $configured . ' via TCP/IP') === 0", PROBE)
+
+    def test_transport_and_writer_guard_before_schema(self):
+        setup = section(PROBE, "private function setup()", "private function owns")
+        self.assertLess(setup.index("self::isTransipEndpoint"), setup.index("$this->connect("))
+        self.assertLess(setup.index("$this->transipConfirmed"), setup.index("$this->connect("))
+        self.assertLess(setup.index("$this->isMatchingTransport"), setup.index("$this->connect("))
+        connect = section(PROBE, "private function connect(", "private function configure")
+        self.assertLess(connect.index("self::isTransipEndpoint"), connect.index("mysqli_init()"))
+        self.assertIn("$this->isMatchingTransport($db, $host)", connect)
+        self.assertIn("$this->identity($db) === $identity", connect)
+        matching = section(PROBE, "private function isMatchingTransport", "private function connect(")
+        self.assertLess(matching.index("Ssl_cipher"), matching.index("matchesTransipTcpInfo"))
+        self.assertIn("($ssl[0]['Value'] ?? null) !== ''", matching)
+        run = PROBE.split("public function run(bool", 1)[1]
+        self.assertLess(run.index("$this->setup()"), run.index("$this->create("))
+
+    def test_transport_candidate_is_not_security_qualification(self):
+        self.assertIn("'transip_shared_tcp_candidate'", PROBE)
+        self.assertIn("'network_isolation_verified' => false", PROBE)
+        self.assertIn("'database_tls'] = 'not_encrypted'", PROBE)
+        self.assertIn("'transip_test_opt_in' => $this->transipConfirmed", PROBE)
+        self.assertIn("'qualification' => 'not_checked'", PROBE)
+        self.assertIn("'documented_transip_endpoint_shape'", TRANSPORT)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

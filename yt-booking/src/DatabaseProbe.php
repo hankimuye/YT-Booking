@@ -166,6 +166,8 @@ final class DatabaseProbe
     private string $step = 'writer_configuration';
     private bool $mayHaveTables = false;
     private bool $recovery = false;
+    private bool $transipConfirmed = false;
+    private string $transportMode = 'local';
 
     public static function register(): void
     {
@@ -184,6 +186,8 @@ final class DatabaseProbe
             wp_nonce_field($action);
             echo '<label><input type="checkbox" name="ytb_confirm" value="yes" required> ' .
                 esc_html__('I confirm this is an authorized test database and consent to this action.', 'yt-booking') . '</label>';
+            echo '<p><label><input type="checkbox" name="ytb_transip_confirm" value="yes"> ' .
+                esc_html__('TransIP shared webhosting only: I confirm that this is the existing provider-managed database endpoint, restricted from external servers, and allow the synthetic test to reuse its current non-TLS connection mode.', 'yt-booking') . '</label></p>';
             submit_button($label, $action === self::ACTION ? 'primary' : 'secondary');
             echo '</form>';
         }
@@ -205,7 +209,8 @@ final class DatabaseProbe
         if (($_POST['ytb_confirm'] ?? null) !== 'yes' || !is_ssl()) {
             wp_die(esc_html__('Explicit test confirmation and HTTPS are required.', 'yt-booking'), '', ['response' => 400]);
         }
-        $report = (new self())->run($recovery);
+        $transipConfirmed = ($_POST['ytb_transip_confirm'] ?? null) === 'yes';
+        $report = (new self())->run($recovery, $transipConfirmed);
         $json = wp_json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
         if (!is_string($json)) {
             wp_die(esc_html__('Could not encode probe result.', 'yt-booking'), '', ['response' => 500]);
@@ -251,13 +256,36 @@ final class DatabaseProbe
         return $identity;
     }
 
-    private function isLocalTransport(\mysqli $db, string $host): bool
+    /**
+     * Narrow provider-specific candidate, not a generic remote connection grant.
+     * WordPress must already be configured with this exact documented DNS name.
+     */
+    public static function isTransipEndpoint(mixed $configured, mixed $parsed): bool
+    {
+        if (!is_string($configured) || !is_array($parsed) || !array_is_list($parsed) || count($parsed) !== 4 ||
+            ($parsed[0] ?? null) !== $configured || $parsed[1] !== null ||
+            $parsed[2] !== null || $parsed[3] !== false) {
+            return false;
+        }
+        return preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.db\.transip\.me$/iD', $configured) === 1;
+    }
+
+    /** Exact mysqlnd host_info endpoint, never exported or rewired. */
+    public static function matchesTransipTcpInfo(string $configured, mixed $info): bool
+    {
+        return is_string($info) && strcasecmp($info, $configured . ' via TCP/IP') === 0;
+    }
+
+    private function isMatchingTransport(\mysqli $db, string $host): bool
     {
         $info = strtolower($db->host_info);
         $ssl = ProbeSession::rows($db, "SHOW SESSION STATUS LIKE 'Ssl_cipher'");
-        // Custom TLS cannot be reproduced safely by this adapter. Do not downgrade.
+        // Cannot reproduce unknown/custom TLS securely. No downgrade or fallback.
         if (count($ssl) !== 1 || ($ssl[0]['Value'] ?? null) !== '') {
             return false;
+        }
+        if ($this->transportMode === 'transip_shared_candidate') {
+            return $this->transipConfirmed && self::matchesTransipTcpInfo($host, $db->host_info);
         }
         if (str_contains($info, 'unix socket')) {
             return $host === 'localhost';
@@ -269,6 +297,13 @@ final class DatabaseProbe
     private function connect(array $hostData, array $identity): ProbeSession
     {
         [$host, $port, $socket, $ipv6] = $hostData;
+        if ($this->transportMode === 'transip_shared_candidate') {
+            ProbeSession::ensure($this->transipConfirmed && self::isTransipEndpoint(DB_HOST, $hostData),
+                'transip_test_confirmation_required');
+        } else {
+            ProbeSession::ensure(in_array($host, ['localhost', '127.0.0.1', '::1'], true),
+                'remote_or_custom_transport_unsupported');
+        }
         if ($ipv6 && extension_loaded('mysqlnd')) {
             $host = '[' . $host . ']';
         }
@@ -280,7 +315,7 @@ final class DatabaseProbe
                 @$db->options(MYSQLI_OPT_READ_TIMEOUT, 8), 'read_timeout_unavailable');
             ProbeSession::ensure(@$db->options(MYSQLI_OPT_LOCAL_INFILE, 0), 'local_infile_guard_failed');
             ProbeSession::ensure(@$db->real_connect($host, DB_USER, DB_PASSWORD, DB_NAME, $port, $socket, 0), 'writer_connect_failed');
-            ProbeSession::ensure($this->isLocalTransport($db, $host), 'transport_unverified');
+            ProbeSession::ensure($this->isMatchingTransport($db, $host), 'transport_unverified');
             ProbeSession::ensure($this->identity($db) === $identity, 'writer_identity_mismatch');
             ProbeSession::ensure(@$db->set_charset('utf8mb4'), 'charset_unavailable');
             return new ProbeSession($db);
@@ -318,6 +353,9 @@ final class DatabaseProbe
             'php' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION,
             'database' => null, 'client' => extension_loaded('mysqlnd') ? 'mysqlnd' : 'other',
             'transport' => 'not_checked',
+            'transip_test_opt_in' => $this->transipConfirmed,
+            'database_tls' => 'not_checked',
+            'network_isolation_verified' => false,
         ];
         $this->start('writer_configuration');
         ProbeSession::ensure(!is_multisite() && PHP_INT_SIZE >= 8 && extension_loaded('mysqli') &&
@@ -330,12 +368,20 @@ final class DatabaseProbe
             defined('DB_NAME') && is_string(DB_HOST) && !str_starts_with(strtolower(DB_HOST), 'p:'), 'database_configuration_unsupported');
         // WordPress declares parse_db_host public and exposes dbh through its accessor.
         $host = $wpdb->parse_db_host(DB_HOST);
-        ProbeSession::ensure(is_array($host) && count($host) === 4 && is_string($host[0]) &&
-            in_array($host[0], ['localhost', '127.0.0.1', '::1'], true), 'remote_or_custom_transport_unsupported');
+        ProbeSession::ensure(is_array($host) && array_is_list($host) && count($host) === 4 && is_string($host[0]), 'remote_or_custom_transport_unsupported');
+        $local = in_array($host[0], ['localhost', '127.0.0.1', '::1'], true);
+        if (!$local) {
+            ProbeSession::ensure(self::isTransipEndpoint(DB_HOST, $host), 'remote_or_custom_transport_unsupported');
+            ProbeSession::ensure($this->transipConfirmed, 'transip_test_confirmation_required');
+            $this->transportMode = 'transip_shared_candidate';
+        }
         $wpdbHandle = $wpdb->dbh;
         ProbeSession::ensure($wpdbHandle instanceof \mysqli &&
-            $this->isLocalTransport($wpdbHandle, strtolower($host[0])), 'wordpress_transport_unverified');
-        $this->platform['transport'] = str_contains(strtolower($wpdbHandle->host_info), 'unix socket') ? 'local_socket' : 'local_tcp';
+            $this->isMatchingTransport($wpdbHandle, $host[0]), 'wordpress_transport_unverified');
+        $this->platform['transport'] = $local ?
+            (str_contains(strtolower($wpdbHandle->host_info), 'unix socket') ? 'local_socket' : 'local_tcp') :
+            'transip_shared_tcp_candidate';
+        $this->platform['database_tls'] = 'not_encrypted';
         $this->names = self::tableNames($wpdb->prefix);
         $this->lock = 'ytb_p1b_' . substr(hash('sha256', DB_NAME . "\0" . strtolower($wpdb->prefix)), 0, 48);
         $this->pass('writer_configuration');
@@ -629,9 +675,10 @@ final class DatabaseProbe
         }
     }
 
-    public function run(bool $recovery = false): array
+    public function run(bool $recovery = false, bool $transipConfirmed = false): array
     {
         $this->recovery = $recovery;
+        $this->transipConfirmed = $transipConfirmed;
         foreach (self::IDS as $id) { $this->checks[$id] = ['status' => 'not_checked']; }
         try {
             $this->setup();
