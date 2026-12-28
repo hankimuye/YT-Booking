@@ -169,3 +169,7 @@ User confirmed TransIP and provider documentation describes database endpoints r
 ## Actual user runtime result — 0.0.4 (2026-12-28)
 
 Source 11f6b37c53086fb4ea98215b8815ca9dcea23472; report generated 2026-12-28T02:04:58Z. User supplied the JSON from their designated test installation. Outcome probe_passed, all 19 checks ready, cleanup_required false, booking_enabled false. The exact report is not committed; see [POC-01B-transip](POC-01B-transip.md) for the scoped evidence and outstanding constraints. Earlier protective refusals remain valid historical evidence. Recommend POC-01B acceptance for this test target only. No production qualification, remote TLS adapter or other database engine claimed. PLC/PLAT full-case register stays planned until all required evidence is completed. POC-01C requires explicit authorization after acceptance.
+
+## Acceptance — 2026-12-28
+
+The user explicitly accepted POC-01B and authorized continuation (`Accept and proceed.`). Accepted scope is the successful 0.0.4 test report on the observed TransIP candidate only, not production security, cross-platform or full requirement qualification. Evidence-only commit c6dcf6e0317aa258a3b1ff63c5ea162767f142b8. POC-01C is now authorized. No need to repeat the database run; no extension of the transport allowance.

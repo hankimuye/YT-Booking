@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.5 — POC-01C (2026-12-28)
+
+- Administrator-triggered synthetic in-memory checks of cryptography and
+  canonical digest, property-local calendar and DST, exact currency arithmetic.
+- Sodium-only candidate; no actual key or personal data.
+- No schema or existing database probe changes; full qualification pending.
+
 ## 0.0.4 — POC-01B TransIP transport candidate (2026-12-28)
 
 - Explicit per-action TransIP shared-webhosting test confirmation and exact

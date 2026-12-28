@@ -2,12 +2,24 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.4
+Stable tag: 0.0.5
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A standalone accommodation and rental booking plugin under development.
 Optional YOOtheme Pro 5.0.60+ integration is planned.
+
+== POC-01C ==
+Upgrade from 0.0.4; open YT Booking > Core technical qualification.
+Run core technical checks and download JSON. The in-memory synthetic proof
+uses PHP Sodium XChaCha20-Poly1305, HKDF separation and envelope rejection,
+typed canonical digest, civil calendar dates/DST, and bounded exact decimal
+string arithmetic with half-away rounding. Five currency exponent fixtures only,
+not a full currency registry or a pricing/booking engine.
+No real WordPress secret values, customer data, database probe, storage,
+mail, payment, provider or external requests. Scope is the test environment;
+actual production key and transport qualification remains outstanding.
+The prior accepted POC-01B database test remains available; no rerun required.
 
 == POC-01B ==
 For an isolated, authorized test WordPress installation only. No booking
@@ -37,6 +49,9 @@ No raw database identity, names, prefix, credentials or errors in reports.
 Passed checks are scoped probe results, not complete platform qualification.
 
 == Changelog ==
+= 0.0.5 =
+* Explicit in-memory core technical proof: crypto, dates/DST, exact money and canonical digest.
+* No actual site key use or booking/storage operations.
 = 0.0.4 =
 * Narrow, explicit TransIP shared-webhosting test transport candidate.
 * No production transport qualification or broadened arbitrary remote mode.
