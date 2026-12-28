@@ -1,6 +1,6 @@
 # POC-02B — Synthetic native dynamic content
 
-Date: 2026-12-28. Build 0.0.7. Scoped native POC-02A accepted by user continuation, true no-YOOtheme runtime deferred. POC-02B authorized. Implementation candidate complete; actual user-supplied runtime evidence passed; manual Builder evidence pending. POC-02C native preset collection not implemented.
+Date: 2026-12-28. Build 0.0.7. Scoped native POC-02A accepted by user continuation, true no-YOOtheme runtime deferred. POC-02B authorized. Implementation complete; actual user-supplied runtime passed and user explicitly accepted POC-02B on 2026-12-28, authorizing POC-02C.
 
 ## Scope
 
@@ -25,7 +25,7 @@ Native source diagnostic is explicit admin capability/POST/nonce/HTTPS protected
 
 - 16 static and package checks passed: `python3 tests/poc02b/test_package.py /mnt/data/YT_Booking_POC_02B_0.0.7.zip /mnt/data/YT_Booking_POC_02A_0.0.6.zip`. 13 byte-identical entries from 0.0.6; including all earlier proof classes, preview element/template/icon and license.
 - 9 read-only API checks against exact reference ZIP passed: `python3 tests/poc02b/test_theme_contract.py <authorized YOOtheme 5.0.60 zip>`. Verified source.init, GraphQL schema service, memoized schema, resolver directives, query/transform, standard element field contracts, list and limit.
-- PHP unavailable locally; no PHP lint, PHP mock harness (`php tests/poc02b/catalog-test.php`) or actual WP/YOOtheme/GQL runtime executed locally. All 15 runtime check groups passed in the actual user-supplied report (see below); actual visual editor pending. No claims based on mock execution.
+- PHP unavailable locally; no PHP lint, PHP mock harness (`php tests/poc02b/catalog-test.php`) or actual WP/YOOtheme/GQL runtime executed locally. All 15 runtime check groups passed in the actual user-supplied report (see below); actual visual editor subsequently confirmed by user. No claims based on mock execution.
 - Curated installable ZIP 22 entries, 70,790 bytes, CRC and byte comparisons passed; SHA-256 `aa35509d9ae658b06740deb710b129420b3b5e7eeea10732c24139f5e11cb878`. Only original plugin code and placeholder. No vendor ZIP or proprietary assets.
 
 ## User test on exact YOOtheme 5.0.60
@@ -49,4 +49,17 @@ Build 0.0.7, source commit 9495ae0f7e39629d0012e993739f88dc52a75f53, report YT_B
 | Native Text, Grid, Image/Button mapping | 3/3 |
 | Total | 15/15 |
 
-User-provided server-side evidence, not independent browser or agent-run qualification. Raw report not committed. Booking_enabled and real_data_used false; qualification, manual_builder_source_selection_mapping_preview_save, manual_standalone_theme not_checked. Actual visual editor field selection, Grid display, image/anchor/button preview, filter changes and save/reopen need user observations. No real-world inventory, availability/search coordination, privacy/security or production qualification implied. Recommend accepting scope after user confirms manual Builder result; await authorization of POC-02C. Deferred standalone and older-theme runtime remain open.
+User-provided server-side evidence, not independent browser or agent-run qualification. Raw report not committed. Booking_enabled and real_data_used false; qualification, manual_builder_source_selection_mapping_preview_save, manual_standalone_theme not_checked. User subsequently confirms that everything works as expected and explicitly accepts the scoped proof. No real-world inventory, availability/search coordination, privacy/security or production qualification implied. Scoped manual behavior confirmed by user, POC-02C authorized. Deferred standalone and older-theme runtime remain open.
+
+## Acceptance — 2026-12-28
+
+User-supplied 0.0.7 JSON: source_probe_passed, 15/15 ready; WordPress 7.2,
+PHP 8.5.14, YOOtheme 5.0.60, exact_target true, native and source state
+registered, booking_enabled false, real_data_used false. Generated
+2026-12-28T03:46:52Z. The report's manual fields and production qualification
+remain not_checked (as designed). User explicitly confirmed: “Yes, everything
+works as expected. I approve POC-02B. Continue with POC-02C.” Scoped server-side
+and user-reported visual Builder mapping/preview accepted. No claim about
+standalone/older themes, every future YOOtheme version, production data or
+booking workflow. POC-02C now authorized.
+

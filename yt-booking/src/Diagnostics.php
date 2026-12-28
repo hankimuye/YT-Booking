@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 /** Read-only metadata probe. No verification of transactions or external services. */
 final class Diagnostics
 {
-    public const VERSION = '0.0.7';
+    public const VERSION = '0.0.8';
     public const FORMAT = 'yt-booking-poc02b-diagnostics-v1';
     private const CAP = 'manage_options';
     private const EXPORT = 'ytb_poc01a_export';
@@ -151,7 +151,7 @@ final class Diagnostics
         $preflight = in_array('blocked', $statuses, true) ? 'blocked' :
             (in_array('warning', $statuses, true) ? 'warning' : 'metadata_checks_passed');
         return [
-            'format' => self::FORMAT, 'build' => self::VERSION, 'round' => 'POC-02B',
+            'format' => self::FORMAT, 'build' => self::VERSION, 'round' => 'POC-02C',
             'generated_utc' => gmdate('Y-m-d\TH:i:s\Z'),
             'preflight' => $preflight, 'qualification' => 'not_checked', 'booking_enabled' => false,
             'checks' => $checks,
@@ -199,7 +199,7 @@ final class Diagnostics
             'metadata_checks_passed' => __('Metadata checks passed', 'yt-booking'),
         ];
         echo '<div class="wrap"><h1>' . esc_html__('YT Booking diagnostics', 'yt-booking') . '</h1>';
-        echo '<p>' . esc_html__('POC-02B · 0.0.7 — synthetic dynamic content and technical checks. No reservations, permanent booking tables, scheduled jobs or external service requests.', 'yt-booking') . '</p>';
+        echo '<p>' . esc_html__('POC-02C · 0.0.8 — original native presets and synthetic technical checks. No reservations, permanent booking tables, scheduled jobs or external service requests.', 'yt-booking') . '</p>';
         echo '<p><strong>' . esc_html__('Preflight:', 'yt-booking') . '</strong> ' .
             esc_html($statusLabels[$report['preflight']]) . ' — ' .
             esc_html__('Platform qualification is not yet complete.', 'yt-booking') . '</p>';
@@ -217,6 +217,7 @@ final class Diagnostics
         submit_button(__('Download redacted JSON', 'yt-booking'));
         echo '</form>';
         \YTBooking\POC02B\SourceProbe::controls();
+        \YTBooking\POC02C\PresetProbe::controls();
         \YTBooking\POC02A\IntegrationProbe::controls();
         \YTBooking\POC01C\CoreProbe::controls();
         \YTBooking\POC01B\TransportDiagnostics::controls();

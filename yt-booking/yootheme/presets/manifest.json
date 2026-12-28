@@ -1,0 +1,71 @@
+{
+  "format": "yt-booking-poc02c-presets-v1",
+  "element": {
+    "id": "ytb-long-stay-example",
+    "node": {
+      "type": "ytb_booking_preview",
+      "props": {
+        "fixture": "cottage",
+        "heading": "",
+        "show_rate": true,
+        "style": "card",
+        "heading_tag": "h3"
+      }
+    }
+  },
+  "layout": {
+    "id": "ytb-accommodation-directory-example",
+    "node": {
+      "type": "layout",
+      "version": "5.0.60",
+      "children": [
+        {
+          "type": "section",
+          "props": {"style": "default"},
+          "children": [
+            {
+              "type": "row",
+              "props": {"layout": ""},
+              "children": [
+                {
+                  "type": "column",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "headline",
+                      "props": {"content": "Demo accommodations", "title_element": "h2"}
+                    },
+                    {
+                      "type": "text",
+                      "props": {"content": "Fictional rental examples and sample rates only. Booking is not available."}
+                    },
+                    {
+                      "type": "grid",
+                      "props": {"grid_default": "1", "grid_medium": "2", "show_link": false},
+                      "children": [
+                        {
+                          "type": "grid_item",
+                          "props": {},
+                          "source": {
+                            "query": {"name": "ytb_demo_offers", "arguments": {"location": "all", "limit": 4}},
+                            "props": {
+                              "title": {"name": "title"},
+                              "meta": {"name": "sample_rate"},
+                              "content": {"name": "description"},
+                              "image": {"name": "image"},
+                              "image_alt": {"name": "image_alt"}
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

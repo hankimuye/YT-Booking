@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.8 — POC-02C (2026-12-28)
+
+- Two original native library examples: long-stay card and dynamic directory.
+- Optional customizer-only extension, normal native insert/save flow, fixed
+  request-local metadata and Builder checks; actual browser qualification pending.
+- POC-02B scoped native proof accepted; no new booking or storage functionality.
+
 ## 0.0.7 — POC-02B (2026-12-28)
 
 - Native synthetic location and offer dynamic sources via the normal theme

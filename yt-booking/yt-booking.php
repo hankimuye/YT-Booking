@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: YT Booking
- * Description: POC-02B — synthetic dynamic sources and technical diagnostics. No booking functionality yet.
- * Version: 0.0.7
+ * Description: POC-02C — original native element and layout presets; synthetic diagnostics. No booking functionality yet.
+ * Version: 0.0.8
  * Requires at least: 7.2
  * Requires PHP: 8.3
  * License: GPL-3.0-only
@@ -59,6 +59,8 @@ require_once __DIR__ . '/src/POC02A/Preview.php';
 require_once __DIR__ . '/src/POC02A/NativeAdapter.php';
 require_once __DIR__ . '/src/POC02B/DemoCatalog.php';
 require_once __DIR__ . '/src/POC02B/SourceAdapter.php';
+require_once __DIR__ . '/src/POC02C/PresetCatalog.php';
+require_once __DIR__ . '/src/POC02C/PresetAdapter.php';
 \YTBooking\POC02A\Preview::register();
 \YTBooking\POC02A\NativeAdapter::register();
 
@@ -78,4 +80,6 @@ if (is_admin()) {
     \YTBooking\POC02A\IntegrationProbe::register();
     require_once __DIR__ . '/src/POC02B/SourceProbe.php';
     \YTBooking\POC02B\SourceProbe::register();
+    require_once __DIR__ . '/src/POC02C/PresetProbe.php';
+    \YTBooking\POC02C\PresetProbe::register();
 }

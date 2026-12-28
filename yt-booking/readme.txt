@@ -2,12 +2,22 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.7
+Stable tag: 0.0.8
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A standalone accommodation and rental booking plugin under development.
-Optional YOOtheme Pro 5.0.60+ integration is planned.
+Optional YOOtheme Pro 5.0.60+ integration is in scoped proof of concept.
+
+== POC-02C ==
+Two original, locally packaged examples in YT Booking tabs of the native element
+and layout libraries: a long-stay Preview card and a dynamic demo directory.
+Layout import is available for root page layouts; use Insert at the bottom to
+keep existing content. Edit/save through the normal Builder controls. No
+automatic import, changes to theme files or My Presets/My Layouts storage,
+real data, booking links or external library requests from the plugin.
+Run preset checks and download JSON; actual editor import/edit/save/style
+and existing layout preservation require user verification.
 
 == POC-02B ==
 Native YOOtheme Dynamic Content sources (YT Booking (Demo)) on supported
@@ -73,6 +83,13 @@ No raw database identity, names, prefix, credentials or errors in reports.
 Passed checks are scoped probe results, not complete platform qualification.
 
 == Changelog ==
+= 0.0.8 =
+* Original local native element and layout collection feasibility candidate.
+* Native metadata and Builder transformation proof; real editor test pending.
+= 0.0.7 =
+* Scoped native dynamic content sources and fixed proof.
+= 0.0.6 =
+* Optional YOOtheme Preview element and standalone shortcode.
 = 0.0.5 =
 * Explicit in-memory core technical proof: crypto, dates/DST, exact money and canonical digest.
 * No actual site key use or booking/storage operations.
