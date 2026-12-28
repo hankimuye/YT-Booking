@@ -17,13 +17,15 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [DD-07 v1.0](docs/DD-07.md): approved administration/reporting, location-scoped capabilities, secure guest access, audit, exports and privacy/retention by user continuation.
 - [DD-08 v1.0](docs/DD-08.md): approved standalone WordPress frontend, protected visitor journey, native YOOtheme elements/sources and original editable element/layout presets by user continuation.
 - [DD-09 v1.0](docs/DD-09.md): approved durable outbox/jobs, multilingual transactional mail, reminders, secure delivery, optional YT News consent bridge and unit-scoped iCalendar synchronization/diagnostics by user continuation.
-- [DD-10 v0.1](docs/DD-10.md): proposed integrated review, 20 design reconciliations, unified lock/domain contracts, qualification gates; awaiting approval.
-- [TRACE-01 v0.1](docs/TRACE-01.md): 133/133 requirement IDs mapped individually to owning designs and proof obligations, none executed.
-- IP-01, POC and implementation: not started.
+- [DD-10 v1.0](docs/DD-10.md): explicitly approved by user; integrated review, 20 reconciliations and qualification gates; design baseline frozen.
+- [TRACE-01 v1.0](docs/TRACE-01.md): approved with DD-10, 133/133 requirement IDs mapped, none executed.
+- [IP-01 v0.1](docs/IP-01.md): proposed implementation/qualification plan, 43 small rounds; awaiting approval.
+- [SCHEMA-01](docs/SCHEMA-01.md), [CONTRACT-01](docs/CONTRACT-01.md), [TEST-01](docs/TEST-01.md): proposed implementation registers, 73 logical table field candidates/10 migration groups and 186 planned proof cases; no SQL or tests executed.
+- POC and implementation: not started. Next round after IP-01 approval: POC-01A nonproduction platform diagnostic ZIP.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-Review DD-10 and TRACE-01 (cross-package contracts, unified locking, publication/financial/security/calendar reconciliation, exact target-version/preset and scope qualification gates). Once approved, freeze design baseline and proceed to IP-01 implementation and qualification plan. No coding before IP-01 approval; no runtime tests or compatibility claims yet.
+Review IP-01, SCHEMA-01, CONTRACT-01 and TEST-01 (small work rounds, target qualification, test/physical schema/command inventory, proposed bounds and branch workflow). DD-10/TRACE-01 approved and baseline frozen. IP-01 approval authorizes POC-01A (safe installable diagnostic ZIP) only initially. No code, branch or runtime tests yet; no compatibility claims.

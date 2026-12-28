@@ -1,7 +1,7 @@
 # TRACE-01 — Requirements-to-design-and-proof register
 
-Version: 0.1 | Date: 2026-12-28 | Status: proposed with DD-10
-Source: [REQ-01 v0.3](REQ-01.md); DD-01..09 v1.0 plus proposed DD-10 integrated resolutions. One row per requirement ID; 133 unique IDs, no missing or extra IDs verified mechanically against REQ-01. Design mapping only, NOT test results or implementation coverage. All proof obligations unexecuted. DD-07 case numbers refer to its numbered section 9; DD-09 COM-xx labelled “test” to distinguish from requirement IDs. INTG-xx defined in DD-10 I07. IP-01 must assign unique machine test IDs, exact fixtures, automated/manual evidence, version/host and disposition. Do not interpret row count as runtime support or release approval.
+Version: 1.0 | Date: 2026-12-28 | Status: approved with DD-10; design traceability only
+Source: [REQ-01 v0.3](REQ-01.md); DD-01..10 v1.0 including approved DD-10 integrated resolutions. One row per requirement ID; 133 unique IDs, no missing or extra IDs verified mechanically against REQ-01. Design mapping only, NOT test results or implementation coverage. All proof obligations unexecuted. DD-07 case numbers refer to its numbered section 9; DD-09 COM-xx labelled “test” to distinguish from requirement IDs. INTG-xx defined in DD-10 I07. IP-01 and TEST-01 assign unique machine proof IDs, fixtures and planned automated/manual evidence; actual version/host and disposition recorded at execution. Do not interpret row count as runtime support or release approval.
 
 | Requirement | Requirement text (from REQ-01) | Owning design(s) | Planned proof |
 | --- | --- | --- | --- |
