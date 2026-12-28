@@ -1,0 +1,17 @@
+"""Build the exact POC-01A archive, without external dependencies."""
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = ("yt-booking.php", "src/Diagnostics.php", "readme.txt", "CHANGELOG.md", "LICENSE")
+output = Path(sys.argv[1]).resolve()
+output.parent.mkdir(parents=True, exist_ok=True)
+with ZipFile(output, "w") as z:
+    for rel in FILES:
+        path = ROOT / "yt-booking" / rel
+        info = ZipInfo("yt-booking/" + rel, (2026, 12, 28, 0, 0, 0))
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        z.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+print(output)

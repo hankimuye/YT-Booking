@@ -21,11 +21,11 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [TRACE-01 v1.0](docs/TRACE-01.md): approved with DD-10, 133/133 requirement IDs mapped, none executed.
 - [IP-01 v1.0](docs/IP-01.md): explicitly approved implementation/qualification plan, 43 small rounds.
 - [SCHEMA-01](docs/SCHEMA-01.md), [CONTRACT-01](docs/CONTRACT-01.md), [TEST-01](docs/TEST-01.md): approved planning registers, 73 logical table field candidates/10 migration groups and 186 planned proof cases; no SQL or tests executed.
-- POC-01A authorized; implementation tracked on development, not main.
+- POC-01A (0.0.1): implemented, 10 static/packaging checks passed; PHP and actual WordPress staging verification pending. See [POC-01A evidence](docs/POC-01A.md). No booking enabled.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-IP-01 and companion planning registers approved on 2026-12-28. POC-01A only authorized; development starts from this approval commit. Main stays the design baseline. No runtime compatibility claim.
+POC-01A staging acceptance pending: install the ZIP, activate, open the administrator diagnostics, export redacted JSON, deactivate/delete. No real schema installed. No POC-01B until acceptance and explicit continuation. Development based on approval commit f5341fb57f149283f82258fb2484ed360d517ec2. The commit containing this status is the source of build 0.0.1; exact archive hash in POC-01A evidence.
