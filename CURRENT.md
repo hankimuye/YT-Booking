@@ -14,12 +14,13 @@ YT Booking is a GPLv3 standalone WordPress accommodation booking and rental plug
 - [DD-04 v1.0](docs/DD-04.md): approved booking/rental lifecycle, terms, notice and amendments.
 - [DD-05 v1.0](docs/DD-05.md): approved pricing, period arithmetic, currency and immutable quotes by user continuation.
 - [DD-06 v1.0](docs/DD-06.md): approved financial obligations, rent schedules, deposit and payments, optional provider/webhook/refund/reconciliation design by user continuation.
-- [DD-07 v0.1](docs/DD-07.md): proposed administration/reporting, location-scoped capabilities, secure guest access, audit, exports and privacy/retention; awaiting approval.
-- DD-08–DD-10, implementation plan, POC and implementation: not started.
+- [DD-07 v1.0](docs/DD-07.md): approved administration/reporting, location-scoped capabilities, secure guest access, audit, exports and privacy/retention by user continuation.
+- [DD-08 v0.1](docs/DD-08.md): proposed standalone WordPress frontend, protected visitor journey, native YOOtheme elements/sources and original editable element/layout presets; awaiting approval.
+- DD-09–DD-10, implementation plan, POC and implementation: not started.
 
 ## Compatibility
 - WordPress 7.2 minimum; PHP 8.3 proposed floor; optional YOOtheme Pro 5.0.60 minimum; full standalone core.
 - Stripe and Mollie hosted adapters optional; official documents reviewed, API/account/method/currency/sandbox and all platform/scale proof outstanding.
 
 ## Next gate
-Review DD-07 (progressive admin, location-scoped roles, guest grants, occupancy/financial definitions, export safety, audit and privacy/retention). Once approved proceed to DD-08 standalone frontend and native YOOtheme sources/elements/presets. No coding before approved designs and implementation plan.
+Review DD-08 (full standalone flow, safe native YOOtheme elements/sources/preset collection, protected routes, theme inheritance and accessibility; exact preset registration/target-version qualification outstanding). Once approved proceed to DD-09 communication/jobs/iCal. No coding before approved designs and implementation plan.
