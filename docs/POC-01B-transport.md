@@ -1,6 +1,6 @@
 # POC-01B — Transport discovery follow-up
 
-Date: 2026-12-28 | Build 0.0.3 | Status: implemented / read-only runtime report pending
+Date: 2026-12-28 | Build 0.0.3 | Status: read-only runtime report received / provider transport decision pending
 Branch: development | POC-01B still in qualification (not accepted)
 Archive: `YT_Booking_POC_01B_0.0.3.zip`
 SHA-256: `b53383e736bcae8ea0655ffc92572c8f01f104f5f5c77bafaaaa209ea4594e0b`
@@ -80,3 +80,9 @@ must remain as they are. Do not ask user to expose DB credentials/host.
 - MySQL current session TLS status:
   https://dev.mysql.com/doc/refman/8.0/en/using-encrypted-connections.html
   https://dev.mysql.com/doc/refman/8.0/en/encrypted-connection-protocols-ciphers.html
+
+## User runtime report (2026-12-28)
+
+0.0.3 source 3cacb761328e69e86bf6fb9f2addef1071f90a32. Actual read-only transport export received. The raw report is not committed. The configured DB host parses as a hostname (not canonical loopback), with no explicit port or socket. Standard wpdb, no DB drop-in, default flags, no persistent prefix. Existing handle available; TCP/IP, no negotiated DB TLS; peer verification not_checked; server does not require secure transport, reports read_only false; selected database matches configured name. The version string remains MySQL-compatible 8.0 candidate, but differs from metadata reported by POC-01A, reinforcing that a version string is not proof of writer identity. Existing session read-only flag false is not a privilege/transaction test. No new connection opened, probe not run, no booking enabled. This alone cannot establish protected provider network, topology or secure writer identity; no inference that the database is publicly exposed. No cleanup is needed.
+
+Next decision: establish hosting provider and whether declared private/internal database transport is protected for this shared-hosting product target, or obtain supported verified TLS configuration through provider instructions. No secrets, actual database hostname or credentials requested. Review an explicitly scoped transport adapter before opening any new nonlocal connections, with no silent fallback, routing changes or downgrade. If a provider-supported protected non-TLS internal path is proposed, record exact scope and explicit authorization and require independent writer identity/session and real transaction evidence; this is not blanket support for unencrypted remote database access. The existing local-only POC guard stands until this is resolved. POC-01B not accepted.
