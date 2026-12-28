@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: YT Booking
- * Description: POC-02C — original native element and layout presets; synthetic diagnostics. No booking functionality yet.
- * Version: 0.0.8
+ * Description: M01-A development foundation; gated schema and transaction infrastructure. No booking functionality yet.
+ * Version: 0.1.0-alpha.1
  * Requires at least: 7.2
  * Requires PHP: 8.3
  * License: GPL-3.0-only
@@ -23,7 +23,7 @@ function ytb_poc01a_platform_block($network_wide = false) {
         return __('YT Booking requires WordPress 7.2 or later.', 'yt-booking');
     }
     if ($network_wide) {
-        return __('Network activation is not supported in this proof of concept.', 'yt-booking');
+        return __('Network activation is not supported in this development build.', 'yt-booking');
     }
     return '';
 }
@@ -33,7 +33,7 @@ function ytb_poc01a_activate($network_wide = false) {
     if ($reason !== '') {
         wp_die(esc_html($reason), '', array('response' => 400, 'back_link' => true));
     }
-    // No plugin-owned options, scheduled tasks, tables, or external calls.
+    // No automatic DDL on this alpha: an authorized administrator explicitly initiates staging foundation installation.
 }
 register_activation_hook(__FILE__, 'ytb_poc01a_activate');
 
@@ -65,6 +65,12 @@ require_once __DIR__ . '/src/POC02C/PresetAdapter.php';
 \YTBooking\POC02A\NativeAdapter::register();
 
 if (is_admin()) {
+    require_once __DIR__ . '/src/Platform/Writer.php';
+    require_once __DIR__ . '/src/Platform/Schema.php';
+    require_once __DIR__ . '/src/Platform/Migrator.php';
+    require_once __DIR__ . '/src/Platform/Gateway.php';
+    require_once __DIR__ . '/src/Platform/FoundationAdmin.php';
+    \YTBooking\Platform\FoundationAdmin::register();
     require_once __DIR__ . '/src/Diagnostics.php';
     require_once __DIR__ . '/src/DatabaseProbe.php';
     require_once __DIR__ . '/src/TransportDiagnostics.php';

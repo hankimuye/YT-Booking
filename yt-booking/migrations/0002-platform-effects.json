@@ -1,0 +1,706 @@
+{
+  "id": "0002-platform-effects",
+  "target_version": 2,
+  "tables": [
+    {
+      "suffix": "command_keys",
+      "columns": [
+        {
+          "name": "command_scope",
+          "type": "varchar(96) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "key_hash",
+          "type": "char(64) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "input_fingerprint",
+          "type": "char(64) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "outcome_code",
+          "type": "varchar(48) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "result_reference",
+          "type": "varchar(128) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "created_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "expiry_at_utc",
+          "type": "datetime(6)",
+          "nullable": true,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "command_scope",
+            "key_hash"
+          ],
+          "unique": true
+        },
+        {
+          "name": "expiry",
+          "columns": [
+            "expiry_at_utc"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "suffix": "inventory_guard",
+      "columns": [
+        {
+          "name": "singleton_id",
+          "type": "tinyint unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "generation",
+          "type": "bigint",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "updated_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "singleton_id"
+          ],
+          "unique": true
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "suffix": "outbox",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "auto": true
+        },
+        {
+          "name": "source_event_key",
+          "type": "varchar(128) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "location_id",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "scope_kind",
+          "type": "varchar(16) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "aggregate_kind",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "aggregate_id",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "aggregate_version",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "effect_kind",
+          "type": "varchar(48) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "target_key",
+          "type": "varchar(128) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "purpose_code",
+          "type": "varchar(48) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "reference_payload",
+          "type": "mediumtext",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "occurred_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "due_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "state",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "dispatch_cursor",
+          "type": "varchar(128) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "job_id",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "disposition_code",
+          "type": "varchar(48) ascii",
+          "nullable": true,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "effect_identity",
+          "columns": [
+            "source_event_key",
+            "effect_kind",
+            "target_key",
+            "purpose_code"
+          ],
+          "unique": true
+        },
+        {
+          "name": "due",
+          "columns": [
+            "state",
+            "due_at_utc",
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "location_state",
+          "columns": [
+            "location_id",
+            "state",
+            "id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "suffix": "jobs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "auto": true
+        },
+        {
+          "name": "version",
+          "type": "bigint",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "created_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "updated_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "job_kind",
+          "type": "varchar(48) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "source_kind",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "source_ref",
+          "type": "varchar(128) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "location_id",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "work_key",
+          "type": "char(64) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "priority",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "state",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "due_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "attempts",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "lease_hash",
+          "type": "char(64) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "lease_epoch",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "leased_until_utc",
+          "type": "datetime(6)",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "checkpoint_payload",
+          "type": "mediumtext",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "failure_code",
+          "type": "varchar(48) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "result_ref",
+          "type": "varchar(128) ascii",
+          "nullable": true,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "work_key",
+          "columns": [
+            "work_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "due",
+          "columns": [
+            "state",
+            "due_at_utc",
+            "priority",
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "lease_until",
+          "columns": [
+            "leased_until_utc"
+          ],
+          "unique": false
+        },
+        {
+          "name": "location_state",
+          "columns": [
+            "location_id",
+            "state",
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "source",
+          "columns": [
+            "source_kind",
+            "source_ref"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "suffix": "job_attempts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "auto": true
+        },
+        {
+          "name": "job_id",
+          "type": "bigint",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "lease_epoch",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "attempt_no",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "started_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "ended_at_utc",
+          "type": "datetime(6)",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "phase",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "outcome_code",
+          "type": "varchar(48) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "duration_ms",
+          "type": "int unsigned",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "retry_at_utc",
+          "type": "datetime(6)",
+          "nullable": true,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "job_attempt",
+          "columns": [
+            "job_id",
+            "attempt_no"
+          ],
+          "unique": true
+        },
+        {
+          "name": "started",
+          "columns": [
+            "started_at_utc",
+            "job_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": [
+        {
+          "column": "job_id",
+          "parent": "jobs",
+          "parent_column": "id"
+        }
+      ]
+    },
+    {
+      "suffix": "audit_events",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "auto": true
+        },
+        {
+          "name": "location_id",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "scope_kind",
+          "type": "varchar(16) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "aggregate_kind",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "aggregate_id",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "aggregate_version",
+          "type": "bigint",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "actor_kind",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "actor_wp_id",
+          "type": "bigint unsigned",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "actor_ref",
+          "type": "varchar(128) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "event_kind",
+          "type": "varchar(48) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "safe_diff_payload",
+          "type": "mediumtext",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "reason_code",
+          "type": "varchar(48) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "occurred_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "correlation_ref",
+          "type": "varchar(128) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "retention_class",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "location_time",
+          "columns": [
+            "location_id",
+            "occurred_at_utc",
+            "id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "aggregate",
+          "columns": [
+            "aggregate_kind",
+            "aggregate_id",
+            "aggregate_version"
+          ],
+          "unique": false
+        },
+        {
+          "name": "time",
+          "columns": [
+            "occurred_at_utc"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "suffix": "abuse_buckets",
+      "columns": [
+        {
+          "name": "operation",
+          "type": "varchar(48) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "actor_digest",
+          "type": "char(64) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "window_start_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "window_end_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "counter",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "version",
+          "type": "bigint",
+          "nullable": false,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "operation",
+            "actor_digest",
+            "window_start_utc"
+          ],
+          "unique": true
+        },
+        {
+          "name": "window_end",
+          "columns": [
+            "window_end_utc"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": []
+    }
+  ]
+}

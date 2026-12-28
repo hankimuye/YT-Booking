@@ -1,0 +1,140 @@
+{
+  "id": "0001-platform-bootstrap",
+  "target_version": 1,
+  "tables": [
+    {
+      "suffix": "runtime_gate",
+      "columns": [
+        {
+          "name": "singleton_id",
+          "type": "tinyint unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "schema_version",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "state",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "generation",
+          "type": "bigint",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "updated_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "failure_code",
+          "type": "varchar(48) ascii",
+          "nullable": true,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "singleton_id"
+          ],
+          "unique": true
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "suffix": "schema_migrations",
+      "columns": [
+        {
+          "name": "migration_id",
+          "type": "varchar(96) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "checksum",
+          "type": "char(64) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "target_version",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "state",
+          "type": "varchar(24) ascii",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "attempt_count",
+          "type": "int unsigned",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "last_verified_step",
+          "type": "varchar(96) ascii",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "started_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "updated_at_utc",
+          "type": "datetime(6)",
+          "nullable": false,
+          "auto": false
+        },
+        {
+          "name": "completed_at_utc",
+          "type": "datetime(6)",
+          "nullable": true,
+          "auto": false
+        },
+        {
+          "name": "failure_code",
+          "type": "varchar(48) ascii",
+          "nullable": true,
+          "auto": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "migration_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "target_state",
+          "columns": [
+            "target_version",
+            "state"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # POC-02C — Native local preset collections
 
 Date: 2026-12-28. Build 0.0.8. POC-02B explicitly accepted and POC-02C authorized.
-Implementation candidate complete; actual editor and native PHP runtime test pending.
+Implementation accepted by user for scoped native feasibility; machine-generated PHP report remains outstanding.
 
 ## Scope and design
 
@@ -124,3 +124,7 @@ as publicly documented/stable compatibility guarantees.
 The candidate is not production-ready or a full preset library; no live data or
 booking operations. All platform, deployment, compatibility and integration
 qualification beyond scoped POC remains open.
+
+## Acceptance — 2026-12-28
+
+User explicitly states: “Everything works as expected. I approve POC-02C. Continue with the next step.” Record user-reported behavior as scoped native acceptance, not independent browser observation or evidence of 11/11 PHP checks: no new diagnostic JSON supplied. Deferred exact server-report, standalone/older-theme and production compatibility qualification remain open. IP-01 next round M01-A authorized. No full preset collection or business booking scope implied.

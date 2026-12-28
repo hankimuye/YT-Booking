@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.1 — M01-A (2026-12-28)
+
+- Immutable base migration manifests, nine empty platform tables, explicit
+  staging setup, metadata verification, migration lock and journal.
+- Pinned writer, closed business gate and rollback-only command-key proof.
+- POC-02C approved by user; no booking data or production qualification.
+
 ## 0.0.8 — POC-02C (2026-12-28)
 
 - Two original native library examples: long-stay card and dynamic directory.

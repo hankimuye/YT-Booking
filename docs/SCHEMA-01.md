@@ -124,3 +124,14 @@ No duplicate optional export_jobs/journey_attempts, absence of separate holds ta
 - Schema migration uses exclusive gate marks migrating then bounded DDL verified steps, final target/checksum/generation ready; interruption after DDL/before journal and during backfill tested; reproducible safe resume or block. Migration runner never holds business lock then acquires migration lock. No new public writer while not ready, no acknowledgment without durable provider inbox. 
 - Future build adds migration no mutation of released checksum/data meaning; backup before destructive candidate requires explicit approval, default uninstall retains. Privacy erase separate scoped command with preservation; no dropping unresolved obligations because retention, no cascade.
 - On restore key mismatch and clone external send pause; validate current pointers and actual domain/event dedup, then explicitly rearm appropriate scopes; not destructive reset. Schema manifest only design now, exact DDL and actual tests attached to evidence at introducing round. 
+
+## M01-A executable candidate (0.1.0-alpha.1)
+
+Implementation of the first two ordered groups only in `yt-booking/migrations/`. SHA-256 over exact packaged canonical JSON bytes, checked before any DDL; the M01-A Schema generator and metadata predicates define the frozen v1 DDL rendering contract. Changes require new migration IDs/forward repair. 
+
+| Migration | Target | Manifest SHA-256 |
+| --- | ---: | --- |
+| 0001-platform-bootstrap | 1 | `86c68e695b026e916519295034baaabf6c2314964b563d99c5d48a64440e4be3` |
+| 0002-platform-effects | 2 | `fe3e8da8446c93846fe2cc7c31cf03e15039966a72a7bef5b30a35b11806af6a` |
+
+Nine tables according to register, InnoDB/utf8mb4_unicode_ci; ASCII exact machine keys, explicitly declared unique/ordinary indexes, restrictive job_attempts→jobs physical FK, logical location/aggregate/job pointers per manifest. Gate and inventory guard singleton rows only, journal entries only; no business rows. Gate remains provisioning following schema v2. No actual execution/engine/migration proof yet. All later groups remain planned. Actual test-only installation is explicitly initiated by the staging administrator, never automatic activation/update DDL in this development build. See M01-A.md for outstanding obligations. Do not change applied manifests or infer production transport qualification from the test environment.

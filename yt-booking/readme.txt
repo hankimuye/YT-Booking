@@ -2,12 +2,22 @@
 Contributors: hankimuye
 Requires at least: 7.2
 Requires PHP: 8.3
-Stable tag: 0.0.8
+Stable tag: 0.1.0-alpha.1
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A standalone accommodation and rental booking plugin under development.
 Optional YOOtheme Pro 5.0.60+ integration is in scoped proof of concept.
+
+== M01-A development alpha ==
+On an isolated test installation only. Under YT Booking > Platform foundation,
+explicitly confirm a test database and backup, then install/verify nine empty
+platform tables. This may leave owned partial tables for safe continuation.
+No automatic DDL on activation/update, no destructive repair, no booking writes,
+no external services, no automatic sample content. Gate remains provisioning
+until authorization/audit/outbox and qualification. Local writer candidate or
+explicit one-action TransIP staging opt-in only; production transport remains
+unqualified. Earlier demo elements and probes are development-only.
 
 == POC-02C ==
 Two original, locally packaged examples in YT Booking tabs of the native element
